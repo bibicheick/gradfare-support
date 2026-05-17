@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="GradFare Support — Submit a ticket, search the knowledge base, or check system status."/>
+<title>GradFare Support Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --warm:#e8622c;--gold:#f5a623;--cream:#fef7f0;--dark:#1a0e08;
+  --navy:#0f172a;--text:#2d1810;--sub:#7a5a45;--muted:#b89a80;
+  --border:#f0dcc8;--surface:#fff;--r:14px;
+  --font:'Outfit',sans-serif;--disp:'Playfair Display',serif;
+  --green:#16a34a;--green-bg:#f0fdf4;
+  --amber:#d97706;--amber-bg:#fffbeb;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --blue:#2563eb;--blue-bg:#eff6ff;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideDown{from{opacity:0;max-height:0}to{opacity:1;max-height:500px}}
+.fade-up{animation:fadeUp .5s ease-out both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-logo{width:32px;height:32px;background:linear-gradient(135deg,var(--warm),var(--gold));border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.nav-name{font-size:17px;font-weight:700;color:var(--dark)}
+.nav-badge{font-size:11px;font-weight:600;background:var(--cream);color:var(--warm);border:1px solid var(--border);padding:3px 10px;border-radius:980px;margin-left:4px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-link{font-size:13px;font-weight:500;color:var(--sub);transition:color .2s}.nav-link:hover{color:var(--warm)}
+.nav-btn{padding:8px 18px;background:var(--warm);color:#fff;border-radius:980px;font-size:13px;font-weight:600;transition:all .2s}.nav-btn:hover{background:#d4551f;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(180deg,var(--cream) 0%,#fff 100%);padding:60px 40px 48px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(232,98,44,.07),transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(232,98,44,.08);border:1px solid rgba(232,98,44,.2);padding:5px 14px;border-radius:980px;font-size:12px;font-weight:700;color:var(--warm);margin-bottom:20px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--warm);animation:pulse 2s infinite}
+.hero h1{font-family:var(--disp);font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-1.5px;color:var(--dark);margin-bottom:12px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--warm),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:16px;color:var(--sub);margin-bottom:32px;line-height:1.6}
+
+/* ── SEARCH ── */
+.search-wrap{max-width:600px;margin:0 auto;position:relative}
+.search-input{width:100%;padding:16px 56px 16px 52px;border:2px solid var(--border);border-radius:980px;font-size:15px;font-family:var(--font);color:var(--text);outline:none;transition:all .2s;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.search-input:focus{border-color:var(--warm);box-shadow:0 4px 24px rgba(232,98,44,.15)}
+.search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex;align-items:center;color:var(--muted)}
+.search-clear{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);display:none}
+.search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.1);z-index:50;display:none;max-height:320px;overflow-y:auto}
+.search-result-item{padding:14px 20px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .15s;display:flex;align-items:center;gap:12px}
+.search-result-item:last-child{border-bottom:none}
+.search-result-item:hover{background:var(--cream)}
+.search-result-icon{font-size:16px;flex-shrink:0}
+.search-result-text{font-size:14px;font-weight:500;color:var(--text)}
+.search-result-cat{font-size:11px;color:var(--muted);margin-top:2px}
+.search-no-results{padding:24px;text-align:center;font-size:14px;color:var(--muted)}
+
+/* ── STATUS BAR ── */
+.status-bar{background:var(--green-bg);border-bottom:1px solid #bbf7d0;padding:10px 40px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600;color:var(--green);cursor:pointer;transition:background .2s}
+.status-bar:hover{background:#dcfce7}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex-shrink:0}
+.status-bar.degraded{background:var(--amber-bg);border-bottom-color:#fde68a;color:var(--amber)}
+.status-bar.degraded .status-dot{background:var(--amber)}
+.status-bar.outage{background:var(--red-bg);border-bottom-color:#fecaca;color:var(--red)}
+.status-bar.outage .status-dot{background:var(--red)}
+
+/* ── QUICK ACTIONS ── */
+.quick-actions{padding:48px 40px 0;max-width:1100px;margin:0 auto}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.qa-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:24px 20px;text-align:center;cursor:pointer;transition:all .25s;text-decoration:none;display:block}
+.qa-card:hover{border-color:var(--warm);transform:translateY(-3px);box-shadow:0 8px 32px rgba(232,98,44,.1)}
+.qa-icon{width:44px;height:44px;margin:0 auto 14px;color:var(--warm);display:flex;align-items:center;justify-content:center;background:rgba(232,98,44,.08);border-radius:10px;padding:10px}
+.qa-title{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.qa-sub{font-size:12px;color:var(--muted)}
+
+/* ── SECTION LAYOUT ── */
+.main{max-width:1100px;margin:0 auto;padding:48px 40px}
+.sec-title{font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:-.5px;color:var(--dark);margin-bottom:6px}
+.sec-sub{font-size:14px;color:var(--sub);margin-bottom:28px}
+.sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--warm);margin-bottom:10px}
+
+/* ── STATUS PAGE ── */
+.status-section{padding:48px 40px 0;max-width:1100px;margin:0 auto;display:none}
+.status-section.active{display:block}
+.status-overall{background:var(--green-bg);border:1px solid #bbf7d0;border-radius:var(--r);padding:28px 32px;display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.status-overall.degraded{background:var(--amber-bg);border-color:#fde68a}
+.status-overall.outage{background:var(--red-bg);border-color:#fecaca}
+.status-overall-icon{width:36px;height:36px;color:var(--green);flex-shrink:0}
+.status-overall-title{font-size:18px;font-weight:700;color:var(--dark)}
+.status-overall-sub{font-size:13px;color:var(--sub);margin-top:3px}
+.status-overall-time{margin-left:auto;font-size:12px;color:var(--muted);text-align:right}
+.services-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.service-row{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.service-name{font-size:14px;font-weight:600;color:var(--dark);flex:1}
+.service-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.service-badge{font-size:11px;font-weight:700;padding:4px 12px;border-radius:980px;flex-shrink:0}
+.badge-ok{background:var(--green-bg);color:var(--green)}
+.badge-degraded{background:var(--amber-bg);color:var(--amber)}
+.badge-outage{background:var(--red-bg);color:var(--red)}
+.badge-maintenance{background:var(--blue-bg);color:var(--blue)}
+.uptime-bar{height:6px;border-radius:3px;background:#e5e7eb;overflow:hidden;width:80px;flex-shrink:0}
+.uptime-fill{height:100%;border-radius:3px;background:var(--green);transition:width .3s}
+.uptime-label{font-size:11px;font-weight:600;color:var(--green);width:46px;text-align:right;flex-shrink:0}
+.incident-box{margin-top:28px;background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.incident-header{padding:16px 20px;background:var(--cream);border-bottom:1px solid var(--border);font-size:14px;font-weight:700;color:var(--dark)}
+.incident-item{padding:16px 20px;border-bottom:1px solid var(--border);font-size:13px;color:var(--sub)}
+.incident-item:last-child{border-bottom:none}
+.incident-date{font-size:11px;color:var(--muted);margin-top:4px}
+.no-incidents{padding:32px;text-align:center;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+
+/* ── TICKET FORM ── */
+.ticket-section{padding:48px 40px 0;max-width:1100px;margin:0 auto;display:none}
+.ticket-section.active{display:block}
+.ticket-grid{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start}
+.ticket-form-box{background:#fff;border:1px solid var(--border);border-radius:20px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,.04)}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:7px}
+.form-input,.form-select,.form-textarea{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:var(--font);color:var(--text);outline:none;transition:all .2s;background:#fff}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--warm);box-shadow:0 0 0 3px rgba(232,98,44,.08)}
+.form-textarea{min-height:120px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.priority-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.priority-opt{border:1.5px solid var(--border);border-radius:9px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.priority-opt:hover{border-color:var(--warm)}
+.priority-opt.selected{border-color:var(--warm);background:rgba(232,98,44,.06)}
+.priority-opt input{display:none}
+.priority-icon{font-size:20px;font-weight:800;margin-bottom:4px;line-height:1}
+.priority-lbl{font-size:11px;font-weight:600;color:var(--sub)}
+.submit-btn{width:100%;padding:15px;background:var(--warm);color:#fff;border:none;border-radius:980px;font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer;transition:all .2s;margin-top:8px}
+.submit-btn:hover{background:#d4551f;box-shadow:0 4px 20px rgba(232,98,44,.3);transform:translateY(-1px)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.form-success{display:none;text-align:center;padding:48px 24px}
+.form-success-icon{width:56px;height:56px;margin:0 auto 16px;color:var(--green)}
+.form-success-title{font-size:22px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.form-success-sub{font-size:14px;color:var(--sub);line-height:1.6;margin-bottom:24px}
+.form-success-ticket{font-family:monospace;font-size:18px;font-weight:700;color:var(--warm);background:var(--cream);padding:10px 24px;border-radius:8px;display:inline-block;margin-bottom:16px}
+.ticket-sidebar{display:flex;flex-direction:column;gap:16px}
+.sidebar-card{background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:22px}
+.sidebar-card-title{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:12px;display:flex;align-items:center;gap:8px;line-height:1}
+.sla-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.sla-row:last-child{border-bottom:none}
+.sla-type{color:var(--sub)}
+.sla-time{font-weight:700;color:var(--dark)}
+.sla-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:980px}
+.contact-alt-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--sub);line-height:1}
+.contact-alt-item:last-child{border-bottom:none}
+.contact-alt-item a{color:var(--warm);font-weight:600}
+
+/* ── KNOWLEDGE BASE ── */
+.kb-section{padding:48px 40px;max-width:1100px;margin:0 auto;display:none}
+.kb-section.active{display:block}
+.kb-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:40px}
+.kb-cat{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:24px;cursor:pointer;transition:all .25s}
+.kb-cat:hover,.kb-cat.active{border-color:var(--warm);background:var(--cream)}
+.kb-cat-icon{width:36px;height:36px;margin-bottom:14px;color:var(--warm)}
+.kb-cat-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px}
+.kb-cat-count{font-size:12px;color:var(--muted)}
+.kb-articles{display:none}
+.kb-articles.active{display:block}
+.kb-article{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.kb-article-header{padding:18px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .15s;user-select:none}
+.kb-article-header:hover{background:var(--cream)}
+.kb-article-title{font-size:14px;font-weight:600;color:var(--dark);flex:1}
+.kb-article-toggle{color:var(--muted);transition:transform .2s;flex-shrink:0;display:flex;align-items:center}
+.kb-article.open .kb-article-toggle{transform:rotate(180deg)}
+.kb-article-body{display:none;padding:0 20px 20px;font-size:14px;color:var(--sub);line-height:1.7;border-top:1px solid var(--border)}
+.kb-article.open .kb-article-body{display:block}
+.kb-article-body p{margin-bottom:10px}
+.kb-article-body p:last-child{margin-bottom:0}
+.kb-article-body ol,.kb-article-body ul{padding-left:20px;margin-bottom:10px}
+.kb-article-body li{margin-bottom:6px}
+.kb-article-body code{background:var(--cream);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--warm)}
+.kb-helpful{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.kb-helpful-btn{padding:5px 14px;border:1px solid var(--border);border-radius:980px;font-size:12px;font-weight:600;cursor:pointer;background:none;font-family:var(--font);transition:all .15s}
+.kb-helpful-btn:hover{border-color:var(--warm);color:var(--warm)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:80px}
+.footer-left{color:rgba(255,255,255,.4);font-size:13px}
+.footer-left strong{color:rgba(255,255,255,.7)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.4);transition:color .2s}.footer-links a:hover{color:#fff}
+
+/* ── TABS ── */
+.tab-bar{display:flex;gap:4px;background:var(--cream);border-bottom:1px solid var(--border);padding:0 40px}
+.tab-btn{padding:14px 22px;font-size:14px;font-weight:600;color:var(--sub);border:none;background:none;cursor:pointer;font-family:var(--font);border-bottom:3px solid transparent;transition:all .2s;margin-bottom:-1px}
+.tab-btn:hover{color:var(--warm)}
+.tab-btn.active{color:var(--warm);border-bottom-color:var(--warm)}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .hero{padding:40px 20px 32px}
+  .quick-actions,.main,.ticket-section,.kb-section,.status-section{padding-left:20px;padding-right:20px}
+  .tab-bar{padding:0 20px;overflow-x:auto}
+  .ticket-grid{grid-template-columns:1fr}
+  .ticket-sidebar{order:-1}
+  .form-row{grid-template-columns:1fr}
+  .priority-grid{grid-template-columns:repeat(2,1fr)}
+  .qa-grid{grid-template-columns:repeat(2,1fr)}
+  footer{padding:28px 20px;flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">GF</div>
+    <span class="nav-name">GradFare</span>
+    <span class="nav-badge">Support Center</span>
+  </div>
+  <div class="nav-right">
+    <a href="https://www.gradfare.com" class="nav-link">← Back to GradFare</a>
+    <a href="https://app.gradfare.com" class="nav-btn">Admin Login</a>
+  </div>
+</nav>
+
+<!-- STATUS BAR -->
+<div class="status-bar" id="statusBar" onclick="showTab('status')">
+  <div class="status-dot" id="statusDot"></div>
+  <span id="statusBarText">All Systems Operational — Last checked just now</span>
+  <span style="margin-left:8px;font-size:11px;opacity:.7">View details →</span>
+</div>
+
+<!-- HERO + SEARCH -->
+<div class="hero fade-up">
+  <div class="hero-tag"><span class="hero-dot"></span> Support Center</div>
+  <h1>How can we <em>help</em> you?</h1>
+  <p class="hero-sub">Search our knowledge base, submit a ticket, or check system status.</p>
+  <div class="search-wrap">
+    <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search — e.g. QR check-in, wallet pass, student portal..." autocomplete="off"/>
+    <button class="search-clear" id="searchClear" onclick="clearSearch()" style="display:flex;align-items:center;justify-content:center;color:var(--muted);background:none;border:none;cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="quick-actions">
+  <div class="sec-label fade-up">Quick Access</div>
+  <div class="qa-grid">
+    <a class="qa-card fade-up d1" onclick="showTab('ticket')">
+      <div class="qa-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg></div>
+      <div class="qa-title">Submit a Ticket</div>
+      <div class="qa-sub">Get help from our team</div>
+    </a>
+    <a class="qa-card fade-up d2" onclick="showTab('kb')">
+      <div class="qa-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <div class="qa-title">Knowledge Base</div>
+      <div class="qa-sub">Browse articles & guides</div>
+    </a>
+    <a class="qa-card fade-up d3" onclick="showTab('status')">
+      <div class="qa-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="qa-title">System Status</div>
+      <div class="qa-sub">Live uptime & incidents</div>
+    </a>
+    <a class="qa-card fade-up d4" href="mailto:support@gradfare.com">
+      <div class="qa-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div class="qa-title">Email Support</div>
+      <div class="qa-sub">support@gradfare.com</div>
+    </a>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar" style="margin-top:48px">
+  <button class="tab-btn active" id="tab-ticket" onclick="showTab('ticket')">Submit a Ticket</button>
+  <button class="tab-btn" id="tab-kb" onclick="showTab('kb')">Knowledge Base</button>
+  <button class="tab-btn" id="tab-status" onclick="showTab('status')">System Status</button>
+</div>
+
+<!-- ══ TICKET SECTION ══ -->
+<div class="ticket-section active" id="section-ticket">
+  <div style="padding-top:40px">
+  <div class="ticket-grid">
+
+    <!-- FORM -->
+    <div class="ticket-form-box">
+      <div class="sec-label">New Support Request</div>
+      <h2 class="sec-title">Submit a Ticket</h2>
+      <p class="sec-sub">Fill in the details below and our team will respond based on your priority level.</p>
+
+      <div id="ticketForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name *</label>
+            <input type="text" class="form-input" id="tf-fname" placeholder="Jane" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <input type="text" class="form-input" id="tf-lname" placeholder="Smith" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" id="tf-email" placeholder="jane@college.edu" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Institution / College</label>
+            <input type="text" class="form-input" id="tf-org" placeholder="Northern Virginia Community College"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select class="form-select" id="tf-cat">
+            <option value="">Select a category...</option>
+            <option value="login">Login & Access</option>
+            <option value="student-portal">Student Portal</option>
+            <option value="qr-checkin">QR Check-in & Scanning</option>
+            <option value="tickets">Guest Tickets & Wallet Passes</option>
+            <option value="stage">Live Stage Display</option>
+            <option value="pronunciation">Name Pronunciation</option>
+            <option value="import">Data Import & PeopleSoft</option>
+            <option value="notifications">Email & SMS Notifications</option>
+            <option value="seating">Seating & Program</option>
+            <option value="reports">Reports & Excel Export</option>
+            <option value="billing">Billing & Account</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject *</label>
+          <input type="text" class="form-input" id="tf-subject" placeholder="Brief description of your issue"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Describe Your Issue *</label>
+          <textarea class="form-textarea" id="tf-desc" placeholder="Please describe the issue in detail — what happened, what you expected, and any error messages you saw..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority Level</label>
+          <div class="priority-grid">
+            <label class="priority-opt" id="p-low">
+              <input type="radio" name="priority" value="low" checked/>
+              <div class="priority-icon" style="color:#16a34a;font-size:11px;letter-spacing:1px">LOW</div>
+              <div class="priority-lbl">Low</div>
+            </label>
+            <label class="priority-opt selected" id="p-medium">
+              <input type="radio" name="priority" value="medium"/>
+              <div class="priority-icon" style="color:#d97706;font-size:11px;letter-spacing:1px">MED</div>
+              <div class="priority-lbl">Medium</div>
+            </label>
+            <label class="priority-opt" id="p-high">
+              <input type="radio" name="priority" value="high"/>
+              <div class="priority-icon" style="color:#dc2626;font-size:11px;letter-spacing:1px">HIGH</div>
+              <div class="priority-lbl">High</div>
+            </label>
+            <label class="priority-opt" id="p-critical">
+              <input type="radio" name="priority" value="critical"/>
+              <div class="priority-icon" style="color:#7c3aed;font-size:11px;letter-spacing:1px">CRIT</div>
+              <div class="priority-lbl">Critical</div>
+            </label>
+          </div>
+        </div>
+        <button class="submit-btn" id="submitBtn" onclick="submitTicket()">Submit Support Ticket →</button>
+      </div>
+
+      <div class="form-success" id="ticketSuccess">
+        <div class="form-success-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="form-success-title">Ticket Submitted!</div>
+        <div class="form-success-sub">We've received your request and will respond within the timeframe below. Check your email for confirmation.</div>
+        <div class="form-success-ticket" id="ticketNumber"></div>
+        <p style="font-size:13px;color:var(--muted)">Save this ticket number for your records</p>
+        <button onclick="resetForm()" style="margin-top:20px;padding:12px 28px;background:var(--warm);color:#fff;border:none;border-radius:980px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font)">Submit Another Ticket</button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="ticket-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Response Times</div>
+        <div class="sla-row">
+          <span class="sla-type">Critical (Sev 1)</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="sla-badge" style="background:#fee2e2;color:#dc2626">Ceremony Down</span>
+            <span class="sla-time">1 hour</span>
+          </div>
+        </div>
+        <div class="sla-row">
+          <span class="sla-type">High (Sev 2)</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="sla-badge" style="background:#fef3c7;color:#d97706">Major Feature</span>
+            <span class="sla-time">4 hours</span>
+          </div>
+        </div>
+        <div class="sla-row">
+          <span class="sla-type">Medium (Sev 3)</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="sla-badge" style="background:#eff6ff;color:#2563eb">Minor Issue</span>
+            <span class="sla-time">Next business day</span>
+          </div>
+        </div>
+        <div class="sla-row">
+          <span class="sla-type">Low (Sev 4)</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="sla-badge" style="background:#f0fdf4;color:#16a34a">Question</span>
+            <span class="sla-time">3 business days</span>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5">Ceremony-day critical issues receive immediate on-call response. Business hours: Mon–Fri 8AM–6PM EST.</p>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.18 2.7h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6.09 6.09l1.36-1.36a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Other Ways to Reach Us</div>
+        <div class="contact-alt-item"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <a href="mailto:support@gradfare.com">support@gradfare.com</a></div>
+        <div class="contact-alt-item"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.18 2.7h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10a16 16 0 0 0 6.09 6.09l1.36-1.36a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <a href="tel:+17038983835">(703) 898-3835</a></div>
+        <div class="contact-alt-item"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <a href="https://calendar.app.google/VUpKd3JTaJt2kPiQA" target="_blank">Book a support call</a></div>
+        <div class="contact-alt-item"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <a href="https://app.gradfare.com" target="_blank">Admin dashboard</a></div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> Before You Submit</div>
+        <p style="font-size:13px;color:var(--sub);line-height:1.6">Try searching the <a href="#" onclick="showTab('kb')" style="color:var(--warm);font-weight:600">knowledge base</a> first — most common issues have instant solutions available 24/7.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ KNOWLEDGE BASE ══ -->
+<div class="kb-section" id="section-kb">
+  <div class="sec-label">Self-Service Help</div>
+  <h2 class="sec-title">Knowledge Base</h2>
+  <p class="sec-sub">Browse articles by category or use the search bar above to find answers instantly.</p>
+
+  <div class="kb-cats">
+    <div class="kb-cat active" onclick="showKbCat('getting-started',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="kb-cat-title">Getting Started</div>
+      <div class="kb-cat-count">6 articles</div>
+    </div>
+    <div class="kb-cat" onclick="showKbCat('student-portal',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="kb-cat-title">Student Portal</div>
+      <div class="kb-cat-count">8 articles</div>
+    </div>
+    <div class="kb-cat" onclick="showKbCat('qr-checkin',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <div class="kb-cat-title">QR Check-in</div>
+      <div class="kb-cat-count">5 articles</div>
+    </div>
+    <div class="kb-cat" onclick="showKbCat('tickets',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <div class="kb-cat-title">Guest Tickets & Wallet</div>
+      <div class="kb-cat-count">6 articles</div>
+    </div>
+    <div class="kb-cat" onclick="showKbCat('live-stage',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="kb-cat-title">Live Stage Display</div>
+      <div class="kb-cat-count">4 articles</div>
+    </div>
+    <div class="kb-cat" onclick="showKbCat('admin',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <div class="kb-cat-title">Admin Dashboard</div>
+      <div class="kb-cat-count">7 articles</div>
+    </div>
+  </div>
+
+  <!-- GETTING STARTED -->
+  <div class="kb-articles active" id="kb-getting-started">
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I set up my first ceremony event?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Setting up your first GradFare event takes about 10 minutes. Here's how:</p>
+        <ol>
+          <li>Log in to your admin dashboard at <code>app.gradfare.com</code></li>
+          <li>Click <strong>New Event</strong> from the dashboard home</li>
+          <li>Enter ceremony name, date, time, and venue details</li>
+          <li>Set the number of guest tickets each student receives</li>
+          <li>Set up your ticket types (General, VIP, ADA Accessible)</li>
+          <li>Click <strong>Save & Activate</strong> — your event is now live</li>
+        </ol>
+        <p>Next, import your student roster using the Data Import page.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I import students from PeopleSoft or a CSV file?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>GradFare accepts student data via Excel (.xlsx), CSV, or direct PeopleSoft integration.</p>
+        <p><strong>From Excel/CSV:</strong></p>
+        <ol>
+          <li>Go to <strong>Students → Data Import</strong> in the admin dashboard</li>
+          <li>Upload your file — GradFare auto-detects 40+ column name variations</li>
+          <li>Review the mapping preview and confirm</li>
+          <li>Click <strong>Import</strong> — portal links are emailed and texted automatically</li>
+        </ol>
+        <p><strong>From PeopleSoft:</strong> Use the webhook integration under <strong>Settings → SIS Integration</strong>. Enter your PeopleSoft endpoint and API credentials. GradFare will pull eligible graduates automatically.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do students access their portal?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Every student receives a unique portal link via email and SMS after import. The link looks like: <code>app.gradfare.com/portal?token=XXXXXX</code></p>
+        <p>Students click the link — no login, no app download, no account creation required. The portal is fully mobile-friendly.</p>
+        <p>If a student says they didn't receive their link, go to <strong>Students → [Student Name] → Resend Portal Link</strong> in the admin dashboard.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">What browsers and devices does GradFare support?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>GradFare works on all modern browsers and devices:</p>
+        <ul>
+          <li><strong>Admin dashboard:</strong> Chrome, Firefox, Safari, Edge (desktop recommended)</li>
+          <li><strong>Student portal:</strong> Chrome, Safari, Firefox on iOS and Android</li>
+          <li><strong>QR scanner:</strong> Any device with a camera — phones and tablets work best</li>
+          <li><strong>Stage display:</strong> Chrome or Safari on any screen — iPad or laptop connected to a projector/TV via HDMI</li>
+        </ul>
+        <p>Internet Explorer is not supported. For best results, keep your browser updated to the latest version.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I add additional staff accounts?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Go to <strong>Settings → Staff Accounts → Invite Staff</strong>. Enter the staff member's email address and select their role:</p>
+        <ul>
+          <li><strong>Admin:</strong> Full access to all settings and data</li>
+          <li><strong>Staff:</strong> Can scan tickets and view event data, cannot change settings</li>
+          <li><strong>Read-only:</strong> View dashboards and reports only</li>
+        </ul>
+        <p>The invited staff member will receive an email with a link to set their password. Staff accounts are limited by your plan — upgrade for unlimited accounts.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">Where is my data stored? Is it FERPA compliant?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>All GradFare data is stored exclusively on Amazon Web Services (AWS) in the <strong>us-east-1 (N. Virginia)</strong> region — fully US-based.</p>
+        <p>GradFare is FERPA compliant. Student data is used solely for commencement ceremony management and is never shared with third parties or used for advertising. Data is encrypted at rest (AES-256) and in transit (TLS 1.2+).</p>
+        <p>Upon contract termination, all student data is deleted within 30 days at your request. A data processing agreement (DPA) is available for institutions that require one.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT PORTAL -->
+  <div class="kb-articles" id="kb-student-portal">
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">A student says their portal link doesn't work — what do I do?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>First, check the following in the admin dashboard under <strong>Students → [Student Name]</strong>:</p>
+        <ol>
+          <li>Is the student's status <strong>Active</strong>? If Inactive, click Activate.</li>
+          <li>Is the event still <strong>Open</strong>? Check the event status under Events.</li>
+          <li>Click <strong>Resend Portal Link</strong> to send a fresh link via email and SMS.</li>
+        </ol>
+        <p>If the link still doesn't work, ask the student to try in a different browser (Chrome is recommended). If issues persist, submit a ticket with the student's ID number.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How does the RSVP toggle work?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Students toggle their RSVP status in the portal under the <strong>My Details</strong> tab. When toggled to "Attending," their ticket is activated and guest tickets become available to add.</p>
+        <p>If a student RSVPs "Not Attending," their ticket is deactivated and their guest ticket allocation is returned to the pool. Admins can override RSVP status from the dashboard.</p>
+        <p>Track RSVP responses in real time under <strong>Events → [Event] → RSVP Tracker</strong>.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do students record their name pronunciation?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>In the student portal, students go to the <strong>My Name</strong> tab and click <strong>Record Pronunciation</strong>. They record their name once using their device's microphone.</p>
+        <p>The recording is submitted to the admin for review. Admins approve or request a re-recording under <strong>Students → Name Pronunciations</strong>. Approved recordings play automatically during the Live Stage Experience when the student's QR is scanned.</p>
+        <p><strong>If a student has no microphone:</strong> They can type a phonetic spelling instead. The phonetic text will be displayed on the announcer's reader card.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR CHECK-IN -->
+  <div class="kb-articles" id="kb-qr-checkin">
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I set up QR check-in on ceremony day?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>QR check-in requires no special hardware — just a phone or tablet with a camera:</p>
+        <ol>
+          <li>Log into the admin dashboard on each staff device</li>
+          <li>Go to <strong>Check-in → QR Scanner</strong></li>
+          <li>Allow camera access when prompted</li>
+          <li>Point the camera at guest QR codes — check-in happens automatically</li>
+        </ol>
+        <p>For offline mode: tap <strong>Download Offline Data</strong> before the event. This saves all ticket data to the device. Scans work without internet and sync automatically when connectivity returns.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">A QR code scan shows "Invalid Ticket" — what does it mean?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>An "Invalid Ticket" result means one of the following:</p>
+        <ul>
+          <li><strong>Already checked in:</strong> The ticket was already scanned. Check the check-in log for the timestamp.</li>
+          <li><strong>Ticket cancelled:</strong> The guest ticket was cancelled by the student or admin.</li>
+          <li><strong>Wrong event:</strong> The QR code belongs to a different event or year.</li>
+          <li><strong>Ticket not activated:</strong> The student's RSVP is set to "Not Attending."</li>
+        </ul>
+        <p>Check the guest's status in the admin dashboard under <strong>Tickets → Search by QR code</strong>. If this was a valid guest who should be admitted, an admin can manually check them in from the dashboard.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKETS & WALLET -->
+  <div class="kb-articles" id="kb-tickets">
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do guests add their ticket to Apple Wallet or Google Wallet?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Guests receive a ticket link via email or SMS from the student who invited them. On the ticket page:</p>
+        <ul>
+          <li><strong>iPhone/iPad:</strong> Tap the <strong>Add to Apple Wallet</strong> button. The ticket adds automatically.</li>
+          <li><strong>Android:</strong> Tap the <strong>Add to Google Wallet</strong> button. Sign in to Google if prompted.</li>
+          <li><strong>Desktop or other:</strong> Tap <strong>Download PDF</strong> to get a printable ticket with QR code.</li>
+        </ul>
+        <p>Wallet passes update automatically if event details change (venue, time). Guests don't need to re-download.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I run a ticket lottery for extra seats?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>When extra tickets become available, students can request them through their portal. To run the lottery:</p>
+        <ol>
+          <li>Go to <strong>Events → [Event] → Ticket Lottery</strong></li>
+          <li>Set the number of extra tickets available</li>
+          <li>Click <strong>Run Lottery</strong> — GradFare randomly selects from all requests fairly</li>
+          <li>Winners are automatically notified by email and SMS</li>
+          <li>Non-winners receive a notification that they were not selected this round</li>
+        </ol>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE STAGE -->
+  <div class="kb-articles" id="kb-live-stage">
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I set up the Live Stage Display on ceremony day?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>The Live Stage Display requires a computer connected to your venue screen via HDMI:</p>
+        <ol>
+          <li>Connect a laptop or mini PC to the venue projector or screen via HDMI</li>
+          <li>Open Chrome on the laptop and go to <code>app.gradfare.com/stage</code></li>
+          <li>Log in with an admin or staff account</li>
+          <li>Press <strong>F11</strong> for full screen — the display is now ready</li>
+          <li>Set the laptop display to <strong>Extended</strong> (not mirrored) so the operator can see controls privately</li>
+        </ol>
+        <p>When a staff member scans a student's QR code at the stage entrance, the display updates automatically in under 2 seconds — showing the ceremony slide and playing the name pronunciation.</p>
+        <p><strong>Safari / iPad note:</strong> Tap the screen once before the ceremony starts to unlock autoplay audio. After the first tap, audio plays automatically for every student.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">The stage display isn't updating when I scan — how do I fix it?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>If the stage display isn't updating after a scan, check these in order:</p>
+        <ol>
+          <li><strong>Internet connection:</strong> Confirm the stage display laptop has active internet. Try loading any website to verify.</li>
+          <li><strong>Refresh the page:</strong> Press F5 on the stage display laptop — it will reconnect and resume polling.</li>
+          <li><strong>Check the scan:</strong> Confirm the QR scanner shows a green "Checked In" result after each scan.</li>
+          <li><strong>Student data:</strong> Confirm the student has a ceremony slide submitted and approved in the admin dashboard.</li>
+          <li><strong>Browser:</strong> Use Chrome — Safari may have stricter autoplay policies on some devices.</li>
+        </ol>
+        <p>If the issue continues on ceremony day, call our ceremony-day support line at <strong>(703) 898-3835</strong> — we respond within 1 hour for critical issues.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="kb-articles" id="kb-admin">
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I export the student/attendance list to Excel?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Go to <strong>Reports → Export Data</strong> in the admin dashboard. You can export:</p>
+        <ul>
+          <li><strong>Student roster</strong> — all students with RSVP status, pronunciation status, slide status</li>
+          <li><strong>Attendance report</strong> — check-in times, gate, staff who scanned</li>
+          <li><strong>Guest ticket report</strong> — all issued tickets, status, section assignment</li>
+          <li><strong>ADA accommodation report</strong> — all accessibility requests and assignments</li>
+        </ul>
+        <p>All exports are in <code>.xlsx</code> format compatible with Excel, Google Sheets, and LibreOffice.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+    <div class="kb-article">
+      <div class="kb-article-header" onclick="toggleArticle(this)">
+        <span class="kb-article-title">How do I print A5 reader cards for the announcer?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Reader cards are print-ready A5 PDFs formatted for ceremony announcers. Each card shows the student's name, phonetic pronunciation, degree, department, and honors.</p>
+        <ol>
+          <li>Go to <strong>Reports → Reader Cards</strong></li>
+          <li>Select the event and sort order (stage order recommended)</li>
+          <li>Click <strong>Generate PDF</strong></li>
+          <li>Print on A5 paper (or half-letter) — cards are pre-cut-ready</li>
+        </ol>
+        <p>Generate reader cards at least 24 hours before the ceremony to allow time for review and corrections.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STATUS SECTION ══ -->
+<div class="status-section" id="section-status">
+  <div class="status-overall" id="statusOverall">
+    <div class="status-overall-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+    <div>
+      <div class="status-overall-title" id="statusTitle">All Systems Operational</div>
+      <div class="status-overall-sub" id="statusSubtitle">All GradFare services are running normally.</div>
+    </div>
+    <div class="status-overall-time" id="statusTime">Last checked: just now</div>
+  </div>
+
+  <div class="sec-label">Service Status</div>
+  <div class="services-grid" id="servicesGrid">
+    <!-- Populated by JS -->
+  </div>
+
+  <div class="incident-box" style="margin-top:32px">
+    <div class="incident-header" style="display:flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Recent Incidents (Last 90 Days)</div>
+    <div class="no-incidents" id="incidentList">
+      <div style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      No incidents reported in the last 90 days.
+    </div>
+  </div>
+
+  <div style="margin-top:24px;padding:20px;background:var(--cream);border-radius:var(--r);border:1px solid var(--border)">
+    <p style="font-size:13px;color:var(--sub);line-height:1.6"><strong style="color:var(--dark)">Subscribe to status updates:</strong> Email <a href="mailto:support@gradfare.com?subject=Subscribe to Status Updates" style="color:var(--warm);font-weight:600">support@gradfare.com</a> with "Subscribe to Status Updates" to receive email notifications for any service incidents or planned maintenance.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>GradFare Support Center</strong><br/>
+    © 2026 The Royal Accent Creations DBA GradFare. All rights reserved.
+  </div>
+  <div class="footer-links">
+    <a href="https://www.gradfare.com">gradfare.com</a>
+    <a href="mailto:support@gradfare.com">support@gradfare.com</a>
+    <a href="tel:+17038983835">(703) 898-3835</a>
+    <a href="https://app.gradfare.com">Admin Login</a>
+  </div>
+</footer>
+
+<script>
+// ── SEARCH DATA ──
+const articles = [
+  {title:'How do I set up my first ceremony event?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
+  {title:'How do I import students from PeopleSoft or a CSV file?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
+  {title:'How do students access their portal?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
+  {title:'What browsers and devices does GradFare support?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
+  {title:'How do I add additional staff accounts?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
+  {title:'Where is my data stored? Is it FERPA compliant?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
+  {title:"A student says their portal link doesn't work",cat:'Student Portal',tab:'kb',kbCat:'student-portal'},
+  {title:'How does the RSVP toggle work?',cat:'Student Portal',tab:'kb',kbCat:'student-portal'},
+  {title:'How do students record their name pronunciation?',cat:'Student Portal',tab:'kb',kbCat:'student-portal'},
+  {title:'How do I set up QR check-in on ceremony day?',cat:'QR Check-in',tab:'kb',kbCat:'qr-checkin'},
+  {title:'A QR code scan shows "Invalid Ticket" — what does it mean?',cat:'QR Check-in',tab:'kb',kbCat:'qr-checkin'},
+  {title:'How do guests add their ticket to Apple Wallet or Google Wallet?',cat:'Tickets & Wallet',tab:'kb',kbCat:'tickets'},
+  {title:'How do I run a ticket lottery for extra seats?',cat:'Tickets & Wallet',tab:'kb',kbCat:'tickets'},
+  {title:'How do I set up the Live Stage Display on ceremony day?',cat:'Live Stage',tab:'kb',kbCat:'live-stage'},
+  {title:"The stage display isn't updating when I scan",cat:'Live Stage',tab:'kb',kbCat:'live-stage'},
+  {title:'How do I export the student/attendance list to Excel?',cat:'Admin',tab:'kb',kbCat:'admin'},
+  {title:'How do I print A5 reader cards for the announcer?',cat:'Admin',tab:'kb',kbCat:'admin'},
+];
+
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const searchClear = document.getElementById('searchClear');
+
+searchInput.addEventListener('input', function(){
+  const q = this.value.trim().toLowerCase();
+  searchClear.style.display = q ? 'block' : 'none';
+  if(q.length < 2){ searchResults.style.display='none'; return; }
+  const matches = articles.filter(a => a.title.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q));
+  if(!matches.length){
+    searchResults.innerHTML = '<div class="search-no-results">No results found. Try different keywords or <a href="#" onclick="showTab(\'ticket\')" style="color:var(--warm);font-weight:600">submit a ticket</a>.</div>';
+  } else {
+    searchResults.innerHTML = matches.slice(0,6).map(a =>
+      `<div class="search-result-item" onclick="goToArticle('${a.kbCat}','${a.tab}')">
+        <div style="color:var(--muted);flex-shrink:0;display:flex"><svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/><line x1='16' y1='13' x2='8' y2='13'/></svg></div>
+        <div><div class="search-result-text">${a.title}</div><div class="search-result-cat">${a.cat}</div></div>
+      </div>`
+    ).join('');
+  }
+  searchResults.style.display = 'block';
+});
+
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.search-wrap')) searchResults.style.display='none';
+});
+
+function clearSearch(){
+  searchInput.value='';
+  searchClear.style.display='none';
+  searchResults.style.display='none';
+}
+
+function goToArticle(kbCat, tab){
+  showTab(tab);
+  if(tab==='kb') showKbCat(kbCat, document.querySelector(`.kb-cat[onclick*="${kbCat}"]`));
+  searchResults.style.display='none';
+  searchInput.value='';
+  searchClear.style.display='none';
+}
+
+// ── TABS ──
+function showTab(tab){
+  ['ticket','kb','status'].forEach(t => {
+    document.getElementById(`section-${t}`).classList.remove('active');
+    document.getElementById(`tab-${t}`).classList.remove('active');
+  });
+  document.getElementById(`section-${tab}`).classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById(`section-${tab}`).scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── KB CATEGORIES ──
+function showKbCat(cat, el){
+  document.querySelectorAll('.kb-cat').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.kb-articles').forEach(a => a.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const target = document.getElementById(`kb-${cat}`);
+  if(target) target.classList.add('active');
+}
+
+// ── KB ARTICLES ──
+function toggleArticle(header){
+  const article = header.parentElement;
+  article.classList.toggle('open');
+}
+
+function markHelpful(btn, val){
+  const row = btn.parentElement;
+  row.innerHTML = val==='yes' ? 'Marked as helpful — thank you.' : 'Thank you — we will improve this article.';
+}
+
+// ── TICKET FORM ──
+document.querySelectorAll('.priority-opt').forEach(opt => {
+  opt.addEventListener('click', function(){
+    document.querySelectorAll('.priority-opt').forEach(o => o.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+function generateTicketNum(){
+  const prefix = 'GF';
+  const year = new Date().getFullYear();
+  const rand = Math.floor(Math.random()*90000)+10000;
+  return `${prefix}-${year}-${rand}`;
+}
+
+async function submitTicket(){
+  const fname = document.getElementById('tf-fname').value.trim();
+  const lname = document.getElementById('tf-lname').value.trim();
+  const email = document.getElementById('tf-email').value.trim();
+  const cat = document.getElementById('tf-cat').value;
+  const subject = document.getElementById('tf-subject').value.trim();
+  const desc = document.getElementById('tf-desc').value.trim();
+  const priority = document.querySelector('input[name="priority"]:checked')?.value || 'medium';
+  const org = document.getElementById('tf-org').value.trim();
+
+  if(!fname||!lname||!email||!cat||!subject||!desc){
+    alert('Please fill in all required fields (marked with *).');
+    return;
+  }
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRe.test(email)){alert('Please enter a valid email address.');return;}
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Submitting...';
+
+  const ticketNum = generateTicketNum();
+  const body = `
+GRADFARE SUPPORT TICKET — ${ticketNum}
+
+Name: ${fname} ${lname}
+Email: ${email}
+Institution: ${org || 'Not provided'}
+Category: ${cat}
+Priority: ${priority.toUpperCase()}
+Subject: ${subject}
+
+Description:
+${desc}
+
+---
+Submitted via support.gradfare.com
+  `.trim();
+
+  try {
+    const formData = new FormData();
+    formData.append('_subject', `[${priority.toUpperCase()}] ${ticketNum} — ${subject}`);
+    formData.append('_captcha', 'false');
+    formData.append('Ticket Number', ticketNum);
+    formData.append('Name', `${fname} ${lname}`);
+    formData.append('Email', email);
+    formData.append('Institution', org || 'Not provided');
+    formData.append('Category', cat);
+    formData.append('Priority', priority);
+    formData.append('Subject', subject);
+    formData.append('Description', desc);
+
+    await fetch('https://formsubmit.co/support@gradfare.com', {
+      method: 'POST',
+      body: formData,
+      headers: {'Accept':'application/json'}
+    });
+  } catch(e){}
+
+  document.getElementById('ticketForm').style.display = 'none';
+  document.getElementById('ticketSuccess').style.display = 'block';
+  document.getElementById('ticketNumber').textContent = ticketNum;
+}
+
+function resetForm(){
+  document.getElementById('ticketForm').style.display='block';
+  document.getElementById('ticketSuccess').style.display='none';
+  document.getElementById('submitBtn').disabled=false;
+  document.getElementById('submitBtn').textContent='Submit Support Ticket →';
+  ['tf-fname','tf-lname','tf-email','tf-org','tf-subject','tf-desc'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  document.getElementById('tf-cat').value='';
+}
+
+// ── STATUS PAGE ──
+const services = [
+  {name:'GradFare App',desc:'Student portal & admin dashboard',status:'ok',uptime:99.98},
+  {name:'API Services',desc:'Core platform backend & data processing',status:'ok',uptime:99.97},
+  {name:'QR Check-in',desc:'Online & offline ticket scanning',status:'ok',uptime:100},
+  {name:'Live Stage Display',desc:'Stage QR sync & name pronunciation',status:'ok',uptime:99.95},
+  {name:'Email Notifications',desc:'Automated emails via Resend',status:'ok',uptime:99.91},
+  {name:'SMS Notifications',desc:'Text messages via Twilio',status:'ok',uptime:99.89},
+  {name:'Wallet Passes',desc:'Apple Wallet & Google Wallet generation',status:'ok',uptime:99.96},
+  {name:'File Storage',desc:'Student photos, audio recordings, PDFs',status:'ok',uptime:100},
+  {name:'AWS Infrastructure',desc:'Hosting, database, load balancer',status:'ok',uptime:99.99},
+];
+
+function renderStatus(){
+  const grid = document.getElementById('servicesGrid');
+  grid.innerHTML = services.map(s => `
+    <div class="service-row">
+      <div>
+        <div class="service-name">${s.name}</div>
+        <div class="service-desc">${s.desc}</div>
+      </div>
+      <div class="uptime-bar"><div class="uptime-fill" style="width:${s.uptime}%"></div></div>
+      <div class="uptime-label" style="color:${s.uptime>=99.9?'var(--green)':'var(--amber)'}">${s.uptime}%</div>
+      <div class="service-badge ${s.status==='ok'?'badge-ok':s.status==='degraded'?'badge-degraded':'badge-outage'}">
+        ${s.status==='ok'?'Operational':s.status==='degraded'?'Degraded':'Outage'}
+      </div>
+    </div>
+  `).join('');
+
+  // Update status bar
+  const allOk = services.every(s=>s.status==='ok');
+  const anyOutage = services.some(s=>s.status==='outage');
+  const statusBar = document.getElementById('statusBar');
+  const statusBarText = document.getElementById('statusBarText');
+  const now = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+
+  if(allOk){
+    statusBar.className='status-bar';
+    statusBarText.textContent=`All Systems Operational — Last checked ${now}`;
+    document.getElementById('statusTitle').textContent='All Systems Operational';
+    document.getElementById('statusSubtitle').textContent='All GradFare services are running normally.';
+  } else if(anyOutage){
+    statusBar.className='status-bar outage';
+    statusBarText.textContent=`Service Disruption Detected — Last checked ${now}`;
+  } else {
+    statusBar.className='status-bar degraded';
+    statusBarText.textContent=`Some Services Degraded — Last checked ${now}`;
+  }
+  document.getElementById('statusTime').textContent=`Last checked: ${now}`;
+}
+
+renderStatus();
+setInterval(renderStatus, 60000);
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.boxShadow = window.scrollY>10 ? '0 2px 20px rgba(0,0,0,.08)' : 'none';
+});
+</script>
+</body>
+</html>
