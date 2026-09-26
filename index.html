@@ -135,6 +135,8 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
 .priority-opt:hover{border-color:var(--warm)}
 .priority-opt.selected{border-color:var(--warm);background:rgba(232,98,44,.06)}
 .priority-opt input{display:none}
+.priority-sev{font-size:10px;color:var(--muted);margin-top:2px}
+.service-row>div:first-child{flex:1;min-width:0}
 .priority-icon{font-size:20px;font-weight:800;margin-bottom:4px;line-height:1}
 .priority-lbl{font-size:11px;font-weight:600;color:var(--sub)}
 .submit-btn{width:100%;padding:15px;background:var(--warm);color:#fff;border:none;border-radius:980px;font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer;transition:all .2s;margin-top:8px}
@@ -153,6 +155,14 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
 .sla-type{color:var(--sub)}
 .sla-time{font-weight:700;color:var(--dark)}
 .sla-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:980px}
+.sla-row.sla-sev{display:block;padding:12px 0}
+.sla-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sla-head .sla-type{font-weight:700;color:var(--dark)}
+.sla-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sla-grid>div{display:flex;flex-direction:column;gap:2px}
+.sla-k{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.sla-grid .sla-time{font-size:13px}
+.sla-esc{font-size:11px;color:var(--sub);line-height:1.5;margin-top:8px}
 .contact-alt-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--sub);line-height:1}
 .contact-alt-item:last-child{border-bottom:none}
 .contact-alt-item a{color:var(--warm);font-weight:600}
@@ -185,6 +195,15 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-
 .kb-helpful-btn{padding:5px 14px;border:1px solid var(--border);border-radius:980px;font-size:12px;font-weight:600;cursor:pointer;background:none;font-family:var(--font);transition:all .15s}
 .kb-helpful-btn:hover{border-color:var(--warm);color:var(--warm)}
 
+.kb-cat-heading{font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.kb-article.flash{box-shadow:0 0 0 2px var(--warm);transition:box-shadow .3s}
+.kb-article-header:focus-visible{outline:2px solid var(--warm);outline-offset:-2px}
+.kb-article-body a{color:var(--warm);font-weight:600}
+.kb-link{margin-left:auto;font-size:12px;color:var(--muted)!important;font-weight:500!important}
+.ticket-error{display:none;margin:0 0 12px;padding:12px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;line-height:1.5}
+.ticket-error a{color:#991b1b;font-weight:700;text-decoration:underline}
+.service-meta{font-size:12px;color:var(--muted);text-align:right}
+
 /* ── FOOTER ── */
 footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:80px}
 .footer-left{color:rgba(255,255,255,.4);font-size:13px}
@@ -199,6 +218,8 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
 .tab-btn.active{color:var(--warm);border-bottom-color:var(--warm)}
 
 /* ── MOBILE ── */
+.kb-article{scroll-margin-top:84px}
+@media(max-width:520px){.nav-link{display:none}.nav-badge{display:none}.kb-helpful{flex-wrap:wrap}.sla-grid{gap:6px}}
 @media(max-width:768px){
   nav{padding:0 20px}
   .hero{padding:40px 20px 32px}
@@ -266,7 +287,7 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
     <a class="qa-card fade-up d3" onclick="showTab('status')">
       <div class="qa-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
       <div class="qa-title">System Status</div>
-      <div class="qa-sub">Live uptime & incidents</div>
+      <div class="qa-sub">Live check &amp; incidents</div>
     </a>
     <a class="qa-card fade-up d4" href="mailto:support@gradfare.com">
       <div class="qa-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
@@ -345,27 +366,28 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
           <label class="form-label">Priority Level</label>
           <div class="priority-grid">
             <label class="priority-opt" id="p-low">
-              <input type="radio" name="priority" value="low" checked/>
+              <input type="radio" name="priority" value="low"/>
               <div class="priority-icon" style="color:#16a34a;font-size:11px;letter-spacing:1px">LOW</div>
-              <div class="priority-lbl">Low</div>
+              <div class="priority-lbl">Low</div><div class="priority-sev">Question</div>
             </label>
             <label class="priority-opt selected" id="p-medium">
-              <input type="radio" name="priority" value="medium"/>
+              <input type="radio" name="priority" value="medium" checked/>
               <div class="priority-icon" style="color:#d97706;font-size:11px;letter-spacing:1px">MED</div>
-              <div class="priority-lbl">Medium</div>
+              <div class="priority-lbl">Medium</div><div class="priority-sev">Sev 3</div>
             </label>
             <label class="priority-opt" id="p-high">
               <input type="radio" name="priority" value="high"/>
               <div class="priority-icon" style="color:#dc2626;font-size:11px;letter-spacing:1px">HIGH</div>
-              <div class="priority-lbl">High</div>
+              <div class="priority-lbl">High</div><div class="priority-sev">Sev 2</div>
             </label>
             <label class="priority-opt" id="p-critical">
               <input type="radio" name="priority" value="critical"/>
               <div class="priority-icon" style="color:#7c3aed;font-size:11px;letter-spacing:1px">CRIT</div>
-              <div class="priority-lbl">Critical</div>
+              <div class="priority-lbl">Critical</div><div class="priority-sev">Sev 1 · down</div>
             </label>
           </div>
         </div>
+        <div class="ticket-error" id="ticketError" role="alert"></div>
         <button class="submit-btn" id="submitBtn" onclick="submitTicket()">Submit Support Ticket →</button>
       </div>
 
@@ -383,35 +405,38 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
     <div class="ticket-sidebar">
       <div class="sidebar-card">
         <div class="sidebar-card-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Response Times</div>
-        <div class="sla-row">
-          <span class="sla-type">Critical (Sev 1)</span>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="sla-badge" style="background:#fee2e2;color:#dc2626">Ceremony Down</span>
-            <span class="sla-time">1 hour</span>
+        <div class="sla-row sla-sev">
+          <div class="sla-head"><span class="sla-type">Critical (Sev 1)</span><span class="sla-badge" style="background:#fee2e2;color:#dc2626">Application down</span></div>
+          <div class="sla-grid">
+            <div><span class="sla-k">Response</span><span class="sla-time">15 minutes · 24/7</span></div>
+            <div><span class="sla-k">Fix / workaround</span><span class="sla-time">Within 2 hours</span></div>
+          </div>
+          <div class="sla-esc">GradFare CTO and your institution's CISO notified within 30 minutes.</div>
+        </div>
+        <div class="sla-row sla-sev">
+          <div class="sla-head"><span class="sla-type">High (Sev 2)</span><span class="sla-badge" style="background:#fef3c7;color:#d97706">Processing interrupted</span></div>
+          <div class="sla-grid">
+            <div><span class="sla-k">Response</span><span class="sla-time">1 hour</span></div>
+            <div><span class="sla-k">Fix / workaround</span><span class="sla-time">Within 8 hours</span></div>
+          </div>
+          <div class="sla-esc">Escalated to our Engineering Lead; your college contact is notified by email and phone.</div>
+        </div>
+        <div class="sla-row sla-sev">
+          <div class="sla-head"><span class="sla-type">Medium (Sev 3)</span><span class="sla-badge" style="background:#eff6ff;color:#2563eb">Minor / intermittent</span></div>
+          <div class="sla-grid">
+            <div><span class="sla-k">Response</span><span class="sla-time">2 hours · 7 days a week</span></div>
+            <div><span class="sla-k">Fix / workaround</span><span class="sla-time">Next business day</span></div>
+          </div>
+          <div class="sla-esc">Assigned to the support queue; your college contact is updated by email. Permanent fix when feasible.</div>
+        </div>
+        <div class="sla-row sla-sev">
+          <div class="sla-head"><span class="sla-type">Low</span><span class="sla-badge" style="background:#f0fdf4;color:#16a34a">Question / how-to</span></div>
+          <div class="sla-grid">
+            <div><span class="sla-k">Response</span><span class="sla-time">Next business day</span></div>
+            <div><span class="sla-k">Answer</span><span class="sla-time">In our reply</span></div>
           </div>
         </div>
-        <div class="sla-row">
-          <span class="sla-type">High (Sev 2)</span>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="sla-badge" style="background:#fef3c7;color:#d97706">Major Feature</span>
-            <span class="sla-time">4 hours</span>
-          </div>
-        </div>
-        <div class="sla-row">
-          <span class="sla-type">Medium (Sev 3)</span>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="sla-badge" style="background:#eff6ff;color:#2563eb">Minor Issue</span>
-            <span class="sla-time">Next business day</span>
-          </div>
-        </div>
-        <div class="sla-row">
-          <span class="sla-type">Low (Sev 4)</span>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="sla-badge" style="background:#f0fdf4;color:#16a34a">Question</span>
-            <span class="sla-time">3 business days</span>
-          </div>
-        </div>
-        <p style="font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5">Ceremony-day critical issues receive immediate on-call response. Business hours: Mon–Fri 8AM–6PM EST.</p>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5">Sev 1 is answered around the clock, and Sev 3 within 2 hours even outside business hours, 7 days a week. For an application-down emergency, call <a href="tel:+17038983835" style="color:var(--warm);font-weight:600">(703) 898-3835</a> after submitting. Business hours: Mon–Fri 8 AM–6 PM ET.</p>
       </div>
 
       <div class="sidebar-card">
@@ -424,7 +449,7 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
 
       <div class="sidebar-card">
         <div class="sidebar-card-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> Before You Submit</div>
-        <p style="font-size:13px;color:var(--sub);line-height:1.6">Try searching the <a href="#" onclick="showTab('kb')" style="color:var(--warm);font-weight:600">knowledge base</a> first — most common issues have instant solutions available 24/7.</p>
+        <p style="font-size:13px;color:var(--sub);line-height:1.6">Try searching the <a href="#" onclick="showTab('kb');return false" style="color:var(--warm);font-weight:600">knowledge base</a> first — most questions are answered there, any time.</p>
       </div>
     </div>
   </div>
@@ -437,334 +462,609 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
   <h2 class="sec-title">Knowledge Base</h2>
   <p class="sec-sub">Browse articles by category or use the search bar above to find answers instantly.</p>
 
+<!-- KB:START (generated by build_kb.py from kb_content.py — edit there) -->
   <div class="kb-cats">
-    <div class="kb-cat active" onclick="showKbCat('getting-started',this)">
+    <div class="kb-cat active" data-cat="getting-started" onclick="showKbCat('getting-started',this)">
       <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
       <div class="kb-cat-title">Getting Started</div>
       <div class="kb-cat-count">6 articles</div>
     </div>
-    <div class="kb-cat" onclick="showKbCat('student-portal',this)">
+    <div class="kb-cat" data-cat="sis" onclick="showKbCat('sis',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <div class="kb-cat-title">PeopleSoft &amp; SIS</div>
+      <div class="kb-cat-count">2 articles</div>
+    </div>
+    <div class="kb-cat" data-cat="student-portal" onclick="showKbCat('student-portal',this)">
       <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
       <div class="kb-cat-title">Student Portal</div>
-      <div class="kb-cat-count">8 articles</div>
-    </div>
-    <div class="kb-cat" onclick="showKbCat('qr-checkin',this)">
-      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
-      <div class="kb-cat-title">QR Check-in</div>
-      <div class="kb-cat-count">5 articles</div>
-    </div>
-    <div class="kb-cat" onclick="showKbCat('tickets',this)">
-      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
-      <div class="kb-cat-title">Guest Tickets & Wallet</div>
       <div class="kb-cat-count">6 articles</div>
     </div>
-    <div class="kb-cat" onclick="showKbCat('live-stage',this)">
+    <div class="kb-cat" data-cat="tickets" onclick="showKbCat('tickets',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+      <div class="kb-cat-title">Guest Tickets &amp; Wallet</div>
+      <div class="kb-cat-count">5 articles</div>
+    </div>
+    <div class="kb-cat" data-cat="seating" onclick="showKbCat('seating',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><path d="M3 20h18"/></svg></div>
+      <div class="kb-cat-title">Seating</div>
+      <div class="kb-cat-count">3 articles</div>
+    </div>
+    <div class="kb-cat" data-cat="checkin" onclick="showKbCat('checkin',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg></div>
+      <div class="kb-cat-title">Ceremony-Day Check-in</div>
+      <div class="kb-cat-count">3 articles</div>
+    </div>
+    <div class="kb-cat" data-cat="live-stage" onclick="showKbCat('live-stage',this)">
       <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
       <div class="kb-cat-title">Live Stage Display</div>
-      <div class="kb-cat-count">4 articles</div>
+      <div class="kb-cat-count">3 articles</div>
     </div>
-    <div class="kb-cat" onclick="showKbCat('admin',this)">
+    <div class="kb-cat" data-cat="admin" onclick="showKbCat('admin',this)">
       <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-      <div class="kb-cat-title">Admin Dashboard</div>
-      <div class="kb-cat-count">7 articles</div>
+      <div class="kb-cat-title">Admin &amp; Reports</div>
+      <div class="kb-cat-count">5 articles</div>
+    </div>
+    <div class="kb-cat" data-cat="security" onclick="showKbCat('security',this)">
+      <div class="kb-cat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="kb-cat-title">Security &amp; Data</div>
+      <div class="kb-cat-count">3 articles</div>
     </div>
   </div>
-
-  <!-- GETTING STARTED -->
   <div class="kb-articles active" id="kb-getting-started">
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I set up my first ceremony event?</span>
+    <h3 class="kb-cat-heading">Getting Started</h3>
+    <div class="kb-article" id="a-set-up-ceremony">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I set up my first ceremony?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>Setting up your first GradFare event takes about 10 minutes. Here's how:</p>
+        <p>Most colleges are ready in about 15 minutes.</p>
         <ol>
-          <li>Log in to your admin dashboard at <code>app.gradfare.com</code></li>
-          <li>Click <strong>New Event</strong> from the dashboard home</li>
-          <li>Enter ceremony name, date, time, and venue details</li>
-          <li>Set the number of guest tickets each student receives</li>
-          <li>Set up your ticket types (General, VIP, ADA Accessible)</li>
-          <li>Click <strong>Save & Activate</strong> — your event is now live</li>
+        <li>Sign in at <a href="https://app.gradfare.com" target="_blank">app.gradfare.com</a> with your admin account.</li>
+        <li>Go to <strong>Events → + New Event</strong>.</li>
+        <li>Enter the <strong>Event Name</strong>, <strong>Venue</strong>, <strong>Capacity</strong>, <strong>Tickets per Student</strong> (1–20 guest tickets per graduate) and the <strong>Date &amp; Time</strong>, then click <strong>Create Event</strong>.</li>
+        <li>Add your graduates — see <em>How do I import my graduates?</em></li>
+        <li>Send each graduate their portal link — see <em>How do graduates get their portal link?</em></li>
         </ol>
-        <p>Next, import your student roster using the Data Import page.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>Click the event in the <strong>Events</strong> list at any time to open its detail page: overview, students, tickets, check-in, reader cards and the Live Stage links. The <strong>Event ID</strong> badge at the top is the number your SIS team uses for PeopleSoft sync.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','set-up-ceremony')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','set-up-ceremony')">Not helpful</button> <a class="kb-link" href="#a-set-up-ceremony" onclick="copyArticleLink(event,'set-up-ceremony')">Copy link</a></div>
       </div>
     </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I import students from PeopleSoft or a CSV file?</span>
+    <div class="kb-article" id="a-import-graduates">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I import my graduates from a spreadsheet?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>GradFare accepts student data via Excel (.xlsx), CSV, or direct PeopleSoft integration.</p>
-        <p><strong>From Excel/CSV:</strong></p>
+        <p>Go to <strong>Data Import</strong>. You can bring graduates in three ways:</p>
+        <ul>
+        <li><strong>CSV / Excel</strong> — upload a <code>.csv</code> or <code>.xlsx</code> file.</li>
+        <li><strong>Smart Paste</strong> — copy rows straight from Excel or Google Sheets and paste them.</li>
+        <li><strong>Google Sheets</strong> — paste the link to a sheet shared as "Anyone with the link can view".</li>
+        </ul>
+        <p>Each row needs a <strong>first name, last name, email</strong> and <strong>student ID</strong>. GradFare recognises common column names automatically — for example <code>EMPLID</code>, <code>Student ID</code>, <code>Banner ID</code>, <code>First Name</code>, <code>Email Address</code>, or a single <code>Full Name</code> column.</p>
         <ol>
-          <li>Go to <strong>Students → Data Import</strong> in the admin dashboard</li>
-          <li>Upload your file — GradFare auto-detects 40+ column name variations</li>
-          <li>Review the mapping preview and confirm</li>
-          <li>Click <strong>Import</strong> — portal links are emailed and texted automatically</li>
+        <li>Choose the ceremony, then upload or paste your data.</li>
+        <li>Check the preview. Rows with problems are listed with the reason.</li>
+        <li>Click <strong>Import</strong>. Graduates already in GradFare (same email or student ID) are skipped, never duplicated.</li>
         </ol>
-        <p><strong>From PeopleSoft:</strong> Use the webhook integration under <strong>Settings → SIS Integration</strong>. Enter your PeopleSoft endpoint and API credentials. GradFare will pull eligible graduates automatically.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>Importing does not message anyone. When you're ready, send portal links from <strong>Notifications</strong>.</p>
+        <p>Connected to PeopleSoft? Use the SIS integration instead so eligibility stays in sync — see the <em>PeopleSoft &amp; SIS</em> section.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','import-graduates')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','import-graduates')">Not helpful</button> <a class="kb-link" href="#a-import-graduates" onclick="copyArticleLink(event,'import-graduates')">Copy link</a></div>
       </div>
     </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do students access their portal?</span>
+    <div class="kb-article" id="a-send-portal-links">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do graduates get their portal link?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>Every student receives a unique portal link via email and SMS after import. The link looks like: <code>app.gradfare.com/portal?token=XXXXXX</code></p>
-        <p>Students click the link — no login, no app download, no account creation required. The portal is fully mobile-friendly.</p>
-        <p>If a student says they didn't receive their link, go to <strong>Students → [Student Name] → Resend Portal Link</strong> in the admin dashboard.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
-      </div>
-    </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">What browsers and devices does GradFare support?</span>
-        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </div>
-      <div class="kb-article-body">
-        <p>GradFare works on all modern browsers and devices:</p>
+        <p>Every graduate has a personal portal link. Nothing is sent automatically when you import, so you control the timing.</p>
         <ul>
-          <li><strong>Admin dashboard:</strong> Chrome, Firefox, Safari, Edge (desktop recommended)</li>
-          <li><strong>Student portal:</strong> Chrome, Safari, Firefox on iOS and Android</li>
-          <li><strong>QR scanner:</strong> Any device with a camera — phones and tablets work best</li>
-          <li><strong>Stage display:</strong> Chrome or Safari on any screen — iPad or laptop connected to a projector/TV via HDMI</li>
+        <li><strong>Everyone at once:</strong> go to <strong>Notifications</strong>, choose <strong>✉ Email</strong> (or <strong>💬 SMS</strong>), pick the ceremony and the <strong>Portal Link</strong> template, review the message and click <strong>Send</strong>.</li>
+        <li><strong>One graduate:</strong> on the <strong>Students</strong> page, click <strong>✉ Send</strong> next to their name to email the link, or <strong>📋 Copy</strong> to paste it into your own email or chat.</li>
         </ul>
-        <p>Internet Explorer is not supported. For best results, keep your browser updated to the latest version.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>Text messages can only go to graduates with a mobile number on file (numbers come from your SIS sync).</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','send-portal-links')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','send-portal-links')">Not helpful</button> <a class="kb-link" href="#a-send-portal-links" onclick="copyArticleLink(event,'send-portal-links')">Copy link</a></div>
       </div>
     </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I add additional staff accounts?</span>
+    <div class="kb-article" id="a-staff-accounts">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I add staff accounts?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>Go to <strong>Settings → Staff Accounts → Invite Staff</strong>. Enter the staff member's email address and select their role:</p>
+        <p>Admins go to <strong>Staff → + Add User</strong> and enter the person's name, email and role:</p>
         <ul>
-          <li><strong>Admin:</strong> Full access to all settings and data</li>
-          <li><strong>Staff:</strong> Can scan tickets and view event data, cannot change settings</li>
-          <li><strong>Read-only:</strong> View dashboards and reports only</li>
+        <li><strong>Admin</strong> — everything, including settings, approvals, notifications, imports and staff.</li>
+        <li><strong>Staff</strong> — day-to-day work: events, students, tickets, seating, program and ceremony-day check-in.</li>
         </ul>
-        <p>The invited staff member will receive an email with a link to set their password. Staff accounts are limited by your plan — upgrade for unlimited accounts.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>GradFare emails the new user a temporary password. Ask them to sign in and choose their own password with <strong>Forgot password?</strong> on the sign-in page. <strong>🔒 Reset Password</strong> on the Staff page sends a fresh temporary password at any time.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','staff-accounts')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','staff-accounts')">Not helpful</button> <a class="kb-link" href="#a-staff-accounts" onclick="copyArticleLink(event,'staff-accounts')">Copy link</a></div>
       </div>
     </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">Where is my data stored? Is it FERPA compliant?</span>
+    <div class="kb-article" id="a-sign-in-help">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">I can&#x27;t sign in or I forgot my password</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>All GradFare data is stored exclusively on Amazon Web Services (AWS) in the <strong>us-east-1 (N. Virginia)</strong> region — fully US-based.</p>
-        <p>GradFare is FERPA compliant. Student data is used solely for commencement ceremony management and is never shared with third parties or used for advertising. Data is encrypted at rest (AES-256) and in transit (TLS 1.2+).</p>
-        <p>Upon contract termination, all student data is deleted within 30 days at your request. A data processing agreement (DPA) is available for institutions that require one.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <ol>
+        <li>On the sign-in page, click <strong>Forgot password?</strong> and enter your work email.</li>
+        <li>Open the email from GradFare and follow the link within <strong>1 hour</strong>.</li>
+        <li>Choose a new password (at least 8 characters). For your security, this signs you out on every other device.</li>
+        </ol>
+        <p>After several wrong passwords, sign-in pauses for a few minutes — wait, then try again. GradFare also signs you out after 30 minutes without activity; just sign back in.</p>
+        <p>No reset email? Check spam, confirm you used the address your admin registered, or ask an admin to use <strong>🔒 Reset Password</strong> on the Staff page.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','sign-in-help')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','sign-in-help')">Not helpful</button> <a class="kb-link" href="#a-sign-in-help" onclick="copyArticleLink(event,'sign-in-help')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-browsers-devices">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">Which browsers and devices are supported?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li><strong>Admin dashboard:</strong> current Chrome, Edge, Safari or Firefox on a laptop or desktop.</li>
+        <li><strong>Student portal and guest tickets:</strong> any modern phone browser — Safari on iPhone, Chrome on Android. Nothing to install.</li>
+        <li><strong>Check-in and stage scanning:</strong> any phone, tablet or laptop with a camera. External USB cameras work and can be chosen from the camera menu.</li>
+        <li><strong>Venue Display:</strong> Chrome on a laptop or mini-PC connected to the venue screen by HDMI.</li>
+        <li><strong>Wallet passes:</strong> Apple Wallet on iPhone; Google Wallet on Android.</li>
+        </ul>
+        <p>Internet Explorer is not supported.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','browsers-devices')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','browsers-devices')">Not helpful</button> <a class="kb-link" href="#a-browsers-devices" onclick="copyArticleLink(event,'browsers-devices')">Copy link</a></div>
       </div>
     </div>
   </div>
-
-  <!-- STUDENT PORTAL -->
+  <div class="kb-articles" id="kb-sis">
+    <h3 class="kb-cat-heading">PeopleSoft &amp; SIS</h3>
+    <div class="kb-article" id="a-sis-how">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How does the PeopleSoft integration work?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Your SIS <strong>sends</strong> graduate records to GradFare over a secure HTTPS API — GradFare never needs access to your PeopleSoft system.</p>
+        <ul>
+        <li><strong>Graduate roster:</strong> new graduates are created and existing ones updated (name, email, phone, degree, department, honors, ticket allowance).</li>
+        <li><strong>Eligibility:</strong> degree-checkout status (for example PeopleSoft <code>DEGR_CHKOUT_STAT</code> values <code>AW</code>, <code>EG</code>, <code>AG</code>, <code>AP</code>, <code>PN</code>) marks who is eligible. Ineligible graduates are skipped by bulk notifications.</li>
+        <li><strong>CSV drop:</strong> if a scheduled file export is easier than an API call, the SIS can upload a CSV instead.</li>
+        </ul>
+        <p>PeopleSoft and Banner field names (such as <code>EMPLID</code>, <code>FIRST_NAME</code>, <code>EMAIL_ADDR</code>) are recognised as they are, so no data mapping is needed in most cases. Send the SIS integration guide request to <a href="mailto:support@gradfare.com">support@gradfare.com</a> and we'll join a call with your SIS team.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','sis-how')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','sis-how')">Not helpful</button> <a class="kb-link" href="#a-sis-how" onclick="copyArticleLink(event,'sis-how')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-sis-key">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I create or rotate the SIS API key?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ol>
+        <li>As an admin, go to <strong>Settings → 🔗 SIS Integration</strong>.</li>
+        <li>Click <strong>Generate API Key</strong> (or <strong>Rotate API Key</strong> if one exists).</li>
+        <li>Copy the key right away — it starts with <code>gf_live_</code> and is shown only once. Give it to your SIS team through a secure channel.</li>
+        </ol>
+        <p>Rotating immediately disables the old key. The page shows the key's first characters, the last sync time and how many graduates were synced, so you can confirm the connection is working.</p>
+        <p>Each sync names the ceremony by its <strong>Event ID</strong>, shown at the top of the event's page.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','sis-key')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','sis-key')">Not helpful</button> <a class="kb-link" href="#a-sis-key" onclick="copyArticleLink(event,'sis-key')">Copy link</a></div>
+      </div>
+    </div>
+  </div>
   <div class="kb-articles" id="kb-student-portal">
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">A student says their portal link doesn't work — what do I do?</span>
+    <h3 class="kb-cat-heading">Student Portal</h3>
+    <div class="kb-article" id="a-portal-overview">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">What can graduates do in their portal?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>First, check the following in the admin dashboard under <strong>Students → [Student Name]</strong>:</p>
-        <ol>
-          <li>Is the student's status <strong>Active</strong>? If Inactive, click Activate.</li>
-          <li>Is the event still <strong>Open</strong>? Check the event status under Events.</li>
-          <li>Click <strong>Resend Portal Link</strong> to send a fresh link via email and SMS.</li>
-        </ol>
-        <p>If the link still doesn't work, ask the student to try in a different browser (Chrome is recommended). If issues persist, submit a ticket with the student's ID number.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
-      </div>
-    </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How does the RSVP toggle work?</span>
-        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </div>
-      <div class="kb-article-body">
-        <p>Students toggle their RSVP status in the portal under the <strong>My Details</strong> tab. When toggled to "Attending," their ticket is activated and guest tickets become available to add.</p>
-        <p>If a student RSVPs "Not Attending," their ticket is deactivated and their guest ticket allocation is returned to the pool. Admins can override RSVP status from the dashboard.</p>
-        <p>Track RSVP responses in real time under <strong>Events → [Event] → RSVP Tracker</strong>.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
-      </div>
-    </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do students record their name pronunciation?</span>
-        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </div>
-      <div class="kb-article-body">
-        <p>In the student portal, students go to the <strong>My Name</strong> tab and click <strong>Record Pronunciation</strong>. They record their name once using their device's microphone.</p>
-        <p>The recording is submitted to the admin for review. Admins approve or request a re-recording under <strong>Students → Name Pronunciations</strong>. Approved recordings play automatically during the Live Stage Experience when the student's QR is scanned.</p>
-        <p><strong>If a student has no microphone:</strong> They can type a phonetic spelling instead. The phonetic text will be displayed on the announcer's reader card.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- QR CHECK-IN -->
-  <div class="kb-articles" id="kb-qr-checkin">
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I set up QR check-in on ceremony day?</span>
-        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </div>
-      <div class="kb-article-body">
-        <p>QR check-in requires no special hardware — just a phone or tablet with a camera:</p>
-        <ol>
-          <li>Log into the admin dashboard on each staff device</li>
-          <li>Go to <strong>Check-in → QR Scanner</strong></li>
-          <li>Allow camera access when prompted</li>
-          <li>Point the camera at guest QR codes — check-in happens automatically</li>
-        </ol>
-        <p>For offline mode: tap <strong>Download Offline Data</strong> before the event. This saves all ticket data to the device. Scans work without internet and sync automatically when connectivity returns.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
-      </div>
-    </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">A QR code scan shows "Invalid Ticket" — what does it mean?</span>
-        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </div>
-      <div class="kb-article-body">
-        <p>An "Invalid Ticket" result means one of the following:</p>
+        <p>The portal opens from the graduate's personal link — no account, password or app. It shows the ceremony date, venue and a countdown, plus <strong>📅 Add to Calendar</strong>.</p>
         <ul>
-          <li><strong>Already checked in:</strong> The ticket was already scanned. Check the check-in log for the timestamp.</li>
-          <li><strong>Ticket cancelled:</strong> The guest ticket was cancelled by the student or admin.</li>
-          <li><strong>Wrong event:</strong> The QR code belongs to a different event or year.</li>
-          <li><strong>Ticket not activated:</strong> The student's RSVP is set to "Not Attending."</li>
+        <li><strong>My Info:</strong> RSVP (<em>✓ Yes, attending</em> / <em>✕ Cannot attend</em>), accessibility needs and the photo/video release.</li>
+        <li><strong>🎟 Guests:</strong> add guests and share their tickets.</li>
+        <li><strong>🎙 Name:</strong> record how to say their name.</li>
+        <li><strong>🖼 Slide:</strong> photo, degree, honors and a personal quote for the venue screen.</li>
+        <li><strong>🎫 Stage Pass:</strong> the QR code scanned as they cross the stage.</li>
+        <li><strong>🎓 Regalia:</strong> cap, gown, stole and other items, with pickup or shipping.</li>
+        <li><strong>📋 Waitlist:</strong> ask for extra guest tickets.</li>
         </ul>
-        <p>Check the guest's status in the admin dashboard under <strong>Tickets → Search by QR code</strong>. If this was a valid guest who should be admitted, an admin can manually check them in from the dashboard.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','portal-overview')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','portal-overview')">Not helpful</button> <a class="kb-link" href="#a-portal-overview" onclick="copyArticleLink(event,'portal-overview')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-portal-link-problem">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">A graduate says their portal link doesn&#x27;t work</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ol>
+        <li>Make sure they're opening the <strong>most recent</strong> link and the whole address was copied (links break when an email wraps them).</li>
+        <li>Find them on the <strong>Students</strong> page and click <strong>✉ Send</strong> to email a fresh copy, or <strong>📋 Copy</strong> and send it yourself.</li>
+        <li>If it still fails, have them try another browser or turn off private/incognito mode.</li>
+        </ol>
+        <p>Portal links don't expire. If the graduate can't be found on the Students page, they may not have been imported yet or may be attached to a different ceremony. Still stuck? Submit a ticket with their student ID.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','portal-link-problem')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','portal-link-problem')">Not helpful</button> <a class="kb-link" href="#a-portal-link-problem" onclick="copyArticleLink(event,'portal-link-problem')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-add-guests">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do graduates add guests and send them tickets?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ol>
+        <li>In the portal, open <strong>🎟 Guests</strong>. It shows how many guest tickets remain.</li>
+        <li>Type the guest's name and click <strong>Add Guest</strong>. Each guest gets their own ticket and QR code.</li>
+        <li>Click <strong>Share Ticket</strong> to copy the link, send it by email, or send it by text from the graduate's phone.</li>
+        </ol>
+        <p>A guest who can't come can be removed with <strong>Cancel</strong> (not after they've checked in); the ticket goes back to the graduate's allowance. If your ceremony uses guest seating, the seat number appears next to each guest as soon as it's assigned.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','add-guests')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','add-guests')">Not helpful</button> <a class="kb-link" href="#a-add-guests" onclick="copyArticleLink(event,'add-guests')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-rsvp-ada">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do RSVP and accessibility requests work?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Graduates answer <strong>✓ Yes, attending</strong> or <strong>✕ Cannot attend</strong> in the <strong>My Info</strong> card and can change their answer until the ceremony.</p>
+        <p>The <strong>ADA / Accessibility Needs</strong> box lets them describe what they or their guests need. Guests with an accessibility need are seated in your accessible guest sections first, and requests appear on the graduate's reader card for your stage team.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','rsvp-ada')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','rsvp-ada')">Not helpful</button> <a class="kb-link" href="#a-rsvp-ada" onclick="copyArticleLink(event,'rsvp-ada')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-name-recording">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do graduates record their name pronunciation?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ol>
+        <li>In the portal, open <strong>🎙 Name</strong>.</li>
+        <li>Allow microphone access, record their name clearly, listen back, then click <strong>Submit Recording</strong>.</li>
+        </ol>
+        <p>The status shows <em>pending</em> until an admin reviews it under <strong>Pronunciation</strong>. If a recording is rejected, the graduate gets an email and can record again. On ceremony day the recording plays on the Venue Display when their stage pass is scanned.</p>
+        <p>No microphone? Any phone works — the portal link opens on the graduate's phone.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','name-recording')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','name-recording')">Not helpful</button> <a class="kb-link" href="#a-name-recording" onclick="copyArticleLink(event,'name-recording')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-slide-regalia">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do the slide, regalia and waitlist tabs work?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li><strong>🖼 Slide:</strong> upload a photo (JPG or PNG under 4 MB) and enter degree/program (required), department, honors and an optional quote, then <strong>Submit Slide</strong>. Admins approve it before it can appear on the Venue Display.</li>
+        <li><strong>🎓 Regalia:</strong> choose items and sizes, then pickup on campus or shipping. Your regalia team tracks each order from pending to picked up or shipped.</li>
+        <li><strong>📋 Waitlist:</strong> request 1–10 extra guest tickets with an optional reason. If the college grants the request, the extra tickets appear in the <strong>🎟 Guests</strong> tab ready to add.</li>
+        </ul>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','slide-regalia')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','slide-regalia')">Not helpful</button> <a class="kb-link" href="#a-slide-regalia" onclick="copyArticleLink(event,'slide-regalia')">Copy link</a></div>
       </div>
     </div>
   </div>
-
-  <!-- TICKETS & WALLET -->
   <div class="kb-articles" id="kb-tickets">
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
+    <h3 class="kb-cat-heading">Guest Tickets &amp; Wallet</h3>
+    <div class="kb-article" id="a-guest-ticket-page">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">What does a guest receive?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Each guest gets a personal ticket page (the link the graduate shares). It shows the ceremony, date and time, venue, the graduate they're with, their <strong>seat</strong> if assigned, and the QR code staff scan at the door. The page is branded with your college's logo, campus photo and colors.</p>
+        <p>From that page a guest can add the ticket to Apple Wallet or Google Wallet, download a PDF, add the ceremony to their calendar, or forward the ticket to someone else in their party.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','guest-ticket-page')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','guest-ticket-page')">Not helpful</button> <a class="kb-link" href="#a-guest-ticket-page" onclick="copyArticleLink(event,'guest-ticket-page')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-wallet">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
         <span class="kb-article-title">How do guests add their ticket to Apple Wallet or Google Wallet?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>Guests receive a ticket link via email or SMS from the student who invited them. On the ticket page:</p>
         <ul>
-          <li><strong>iPhone/iPad:</strong> Tap the <strong>Add to Apple Wallet</strong> button. The ticket adds automatically.</li>
-          <li><strong>Android:</strong> Tap the <strong>Add to Google Wallet</strong> button. Sign in to Google if prompted.</li>
-          <li><strong>Desktop or other:</strong> Tap <strong>Download PDF</strong> to get a printable ticket with QR code.</li>
+        <li><strong>iPhone:</strong> open the ticket link in Safari and tap <strong>Add to Apple Wallet</strong>, then <strong>Add</strong>.</li>
+        <li><strong>Android:</strong> tap <strong>Save to Google Wallet</strong>, then <strong>Add</strong>. The guest may be asked to sign in to Google.</li>
+        <li><strong>Anything else:</strong> tap <strong>Download PDF Ticket</strong> and print it or keep it on the phone.</li>
         </ul>
-        <p>Wallet passes update automatically if event details change (venue, time). Guests don't need to re-download.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>The pass shows your college's logo and colors, the date and time, the guest's name, the graduate, the seat and section, and the QR code.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','wallet')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','wallet')">Not helpful</button> <a class="kb-link" href="#a-wallet" onclick="copyArticleLink(event,'wallet')">Copy link</a></div>
       </div>
     </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I run a ticket lottery for extra seats?</span>
+    <div class="kb-article" id="a-wallet-update">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">A guest&#x27;s seat or details changed — does their wallet pass update?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>When extra tickets become available, students can request them through their portal. To run the lottery:</p>
-        <ol>
-          <li>Go to <strong>Events → [Event] → Ticket Lottery</strong></li>
-          <li>Set the number of extra tickets available</li>
-          <li>Click <strong>Run Lottery</strong> — GradFare randomly selects from all requests fairly</li>
-          <li>Winners are automatically notified by email and SMS</li>
-          <li>Non-winners receive a notification that they were not selected this round</li>
-        </ol>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>The ticket page and the QR code always show the latest details, and the QR code on an older pass keeps working — nobody is turned away because of an old pass.</p>
+        <p>To see a new seat or time on the pass itself:</p>
+        <ul>
+        <li><strong>Apple Wallet:</strong> remove the old pass, open the ticket link again and tap <strong>Add to Apple Wallet</strong>.</li>
+        <li><strong>Google Wallet:</strong> open the ticket link again and tap <strong>Save to Google Wallet</strong> — the saved pass refreshes.</li>
+        </ul>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','wallet-update')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','wallet-update')">Not helpful</button> <a class="kb-link" href="#a-wallet-update" onclick="copyArticleLink(event,'wallet-update')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-calendar-pdf">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do guests add the ceremony to their calendar or print a ticket?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>On the ticket page, tap <strong>📅 Add to Calendar</strong> and choose Google Calendar, Apple Calendar (.ics) or Outlook. <strong>⬇ Download PDF Ticket</strong> produces a printable ticket with the QR code, seat and ceremony details.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','calendar-pdf')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','calendar-pdf')">Not helpful</button> <a class="kb-link" href="#a-calendar-pdf" onclick="copyArticleLink(event,'calendar-pdf')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-forward-ticket">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">Can a guest forward their ticket to someone else?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Yes — the ticket page has <strong>✉ Send by Email</strong> and <strong>💬 Send by Text</strong>. Each ticket admits one person, so forwarding is meant for handing a ticket to the right family member. To prevent abuse, a ticket can only be emailed a few times per day; the graduate can always re-share from their portal.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','forward-ticket')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','forward-ticket')">Not helpful</button> <a class="kb-link" href="#a-forward-ticket" onclick="copyArticleLink(event,'forward-ticket')">Copy link</a></div>
       </div>
     </div>
   </div>
-
-  <!-- LIVE STAGE -->
+  <div class="kb-articles" id="kb-seating">
+    <h3 class="kb-cat-heading">Seating</h3>
+    <div class="kb-article" id="a-guest-seating">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I give every guest an assigned seat?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ol>
+        <li>Go to <strong>Seating</strong> and scroll to <strong>🎟 Guest seating</strong>.</li>
+        <li>Click <strong>+ Guest section</strong>. Enter the section name, seat letter(s) (for example <code>A</code> gives seats A1, A2, …), the number of seats and, if the section has rows, <strong>Seats per row</strong>.</li>
+        <li>Add as many sections as your venue needs.</li>
+        <li>Click <strong>Seat new guests</strong>.</li>
+        </ol>
+        <p>Each graduate's guests are seated <strong>side by side</strong> (for example A52, A53, A54) and never split across a row. Guests added later are seated next to their party automatically, and cancelled tickets free their seats.</p>
+        <p>The seat appears on the guest's ticket page, wallet pass, PDF and at check-in.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','guest-seating')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','guest-seating')">Not helpful</button> <a class="kb-link" href="#a-guest-seating" onclick="copyArticleLink(event,'guest-seating')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-accessible-seating">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How does accessible seating work?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>When adding a guest section, tick <strong>Accessible seating</strong>. Parties with an accessibility request are placed in accessible sections first, together. If the accessible sections are full, the party is still seated together elsewhere — add accessible seats and click <strong>Re-seat everyone</strong> to move them.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','accessible-seating')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','accessible-seating')">Not helpful</button> <a class="kb-link" href="#a-accessible-seating" onclick="copyArticleLink(event,'accessible-seating')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-seat-map">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I find a guest&#x27;s seat or change the plan?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li><strong>Find someone:</strong> type a guest's name, a graduate's name or a seat (like <code>A52</code>) in the search box above the seat map. Click any seat to highlight the whole party.</li>
+        <li><strong>Change the plan:</strong> renaming a section or changing its seat letter updates every ticket in it. Deleting a section frees its seats so you can seat those guests again.</li>
+        <li><strong>Start over:</strong> <strong>Re-seat everyone</strong> clears guest seats and assigns them again, grouped by graduate. Do this before tickets go out, not on ceremony day.</li>
+        </ul>
+        <p>Graduate seating (where graduates sit) is managed separately in the same page with <strong>+ Add Section</strong> and <strong>+ Assign Seat</strong>.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','seat-map')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','seat-map')">Not helpful</button> <a class="kb-link" href="#a-seat-map" onclick="copyArticleLink(event,'seat-map')">Copy link</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="kb-articles" id="kb-checkin">
+    <h3 class="kb-cat-heading">Ceremony-Day Check-in</h3>
+    <div class="kb-article" id="a-checkin-setup">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I set up guest check-in at the doors?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>No special hardware is needed — any phone, tablet or laptop with a camera.</p>
+        <ol>
+        <li>Each door volunteer signs in at <strong>app.gradfare.com</strong> with a staff account.</li>
+        <li>Open <strong>Check-in</strong> and tap <strong>Scan QR Code</strong>. Allow camera access.</li>
+        <li>Point the camera at the guest's QR code on their phone, wallet pass or printout.</li>
+        </ol>
+        <p>A successful scan shows the guest, the graduate and their seat so volunteers can direct them. If a code won't scan, type or paste the ticket code under <strong>or enter code manually</strong>.</p>
+        <p>Using an external USB camera? Pick it from the <strong>📷 Camera</strong> menu; GradFare remembers the choice on that device.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','checkin-setup')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','checkin-setup')">Not helpful</button> <a class="kb-link" href="#a-checkin-setup" onclick="copyArticleLink(event,'checkin-setup')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-offline">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">Can check-in work if the venue Wi-Fi drops?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Yes. Before doors open, in <strong>Check-in → Offline Mode</strong>, choose the ceremony and click <strong>Download Tickets for Offline</strong> on each device.</p>
+        <p>If the connection drops, the status bar switches to <strong>Offline mode</strong> and scans are checked against the downloaded list and queued. When the connection returns they sync automatically (or tap <strong>Sync now</strong>).</p>
+        <p>While offline, a device only knows about tickets scanned on that device — keep each entrance on its own device and reconnect as soon as possible.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','offline')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','offline')">Not helpful</button> <a class="kb-link" href="#a-offline" onclick="copyArticleLink(event,'offline')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-scan-results">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">What do the check-in results mean?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li><strong>Check-in successful</strong> — welcome the guest and direct them to their seat.</li>
+        <li><strong>Already checked in</strong> — this ticket was used earlier. Each ticket admits one person. Ask for the guest's name and check with the graduate if there's a mix-up.</li>
+        <li><strong>Ticket not found / cancelled</strong> — the code isn't a valid ticket for your college, or the graduate cancelled it. The graduate can issue a new ticket from their portal in under a minute if they still have tickets available.</li>
+        </ul>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','scan-results')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','scan-results')">Not helpful</button> <a class="kb-link" href="#a-scan-results" onclick="copyArticleLink(event,'scan-results')">Copy link</a></div>
+      </div>
+    </div>
+  </div>
   <div class="kb-articles" id="kb-live-stage">
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I set up the Live Stage Display on ceremony day?</span>
+    <h3 class="kb-cat-heading">Live Stage Display</h3>
+    <div class="kb-article" id="a-live-stage-setup">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I set up the Live Stage Display?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>The Live Stage Display requires a computer connected to your venue screen via HDMI:</p>
+        <p>The Live Stage puts each graduate's name, photo and recorded pronunciation on the venue screen the moment their stage pass is scanned. Open the ceremony in <strong>Events</strong> — the <strong>LIVE STAGE</strong> row has the links you need.</p>
         <ol>
-          <li>Connect a laptop or mini PC to the venue projector or screen via HDMI</li>
-          <li>Open Chrome on the laptop and go to <code>app.gradfare.com/stage</code></li>
-          <li>Log in with an admin or staff account</li>
-          <li>Press <strong>F11</strong> for full screen — the display is now ready</li>
-          <li>Set the laptop display to <strong>Extended</strong> (not mirrored) so the operator can see controls privately</li>
+        <li><strong>Venue Display</strong> (screen computer): connect a laptop to the projector or screen by HDMI, open <strong>🖥 Venue Display</strong> in Chrome and click <strong>Start display</strong> — this goes full screen and turns on sound.</li>
+        <li><strong>Stage Scanner</strong> (at the stage steps): on a phone, tablet or laptop signed in to GradFare, open <strong>📷 Stage Scanner</strong> and tap <strong>Connect &amp; Start Scanning</strong>.</li>
+        <li>Scan each graduate's <strong>Stage Pass</strong> QR (in their portal, or the QR printed on their reader card). The screen updates within about a second.</li>
         </ol>
-        <p>When a staff member scans a student's QR code at the stage entrance, the display updates automatically in under 2 seconds — showing the ceremony slide and playing the name pronunciation.</p>
-        <p><strong>Safari / iPad note:</strong> Tap the screen once before the ceremony starts to unlock autoplay audio. After the first tap, audio plays automatically for every student.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>Streaming the ceremony? <strong>📺 Livestream Overlay</strong> gives a transparent name banner to add as a browser source in OBS or similar software.</p>
+        <p>Do a full test with two or three graduates the day before.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','live-stage-setup')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','live-stage-setup')">Not helpful</button> <a class="kb-link" href="#a-live-stage-setup" onclick="copyArticleLink(event,'live-stage-setup')">Copy link</a></div>
       </div>
     </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">The stage display isn't updating when I scan — how do I fix it?</span>
+    <div class="kb-article" id="a-display-look">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I brand the Venue Display?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>If the stage display isn't updating after a scan, check these in order:</p>
-        <ol>
-          <li><strong>Internet connection:</strong> Confirm the stage display laptop has active internet. Try loading any website to verify.</li>
-          <li><strong>Refresh the page:</strong> Press F5 on the stage display laptop — it will reconnect and resume polling.</li>
-          <li><strong>Check the scan:</strong> Confirm the QR scanner shows a green "Checked In" result after each scan.</li>
-          <li><strong>Student data:</strong> Confirm the student has a ceremony slide submitted and approved in the admin dashboard.</li>
-          <li><strong>Browser:</strong> Use Chrome — Safari may have stricter autoplay policies on some devices.</li>
-        </ol>
-        <p>If the issue continues on ceremony day, call our ceremony-day support line at <strong>(703) 898-3835</strong> — we respond within 1 hour for critical issues.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN -->
-  <div class="kb-articles" id="kb-admin">
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I export the student/attendance list to Excel?</span>
-        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </div>
-      <div class="kb-article-body">
-        <p>Go to <strong>Reports → Export Data</strong> in the admin dashboard. You can export:</p>
+        <p>Go to <strong>Settings → 🖥 Venue Display</strong> for your college's default look, or use <strong>🎨 Customize display</strong> on a ceremony to change just that ceremony.</p>
         <ul>
-          <li><strong>Student roster</strong> — all students with RSVP status, pronunciation status, slide status</li>
-          <li><strong>Attendance report</strong> — check-in times, gate, staff who scanned</li>
-          <li><strong>Guest ticket report</strong> — all issued tickets, status, section assignment</li>
-          <li><strong>ADA accommodation report</strong> — all accessibility requests and assignments</li>
+        <li><strong>Look:</strong> campus background photo, logo, background, accent and text colors, font and a waiting-screen message.</li>
+        <li><strong>Timing:</strong> how long each name stays up, or keep each name until the next scan. Names are never cut off mid-pronunciation unless you choose otherwise.</li>
+        <li><strong>On screen:</strong> choose whether to show the photo, phonetic spelling, degree, honors and quote.</li>
         </ul>
-        <p>All exports are in <code>.xlsx</code> format compatible with Excel, Google Sheets, and LibreOffice.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>Changes appear on connected screens immediately. Your logo, photo and colors are also used on guest ticket pages and wallet passes.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','display-look')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','display-look')">Not helpful</button> <a class="kb-link" href="#a-display-look" onclick="copyArticleLink(event,'display-look')">Copy link</a></div>
       </div>
     </div>
-    <div class="kb-article">
-      <div class="kb-article-header" onclick="toggleArticle(this)">
-        <span class="kb-article-title">How do I print A5 reader cards for the announcer?</span>
+    <div class="kb-article" id="a-display-not-updating">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">The screen isn&#x27;t updating when we scan — what do I check?</span>
         <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
       </div>
       <div class="kb-article-body">
-        <p>Reader cards are print-ready A5 PDFs formatted for ceremony announcers. Each card shows the student's name, phonetic pronunciation, degree, department, and honors.</p>
         <ol>
-          <li>Go to <strong>Reports → Reader Cards</strong></li>
-          <li>Select the event and sort order (stage order recommended)</li>
-          <li>Click <strong>Generate PDF</strong></li>
-          <li>Print on A5 paper (or half-letter) — cards are pre-cut-ready</li>
+        <li><strong>Is the scanner connected?</strong> The Stage Scanner should show the ceremony and a connected status. If not, tap <strong>✕ Disconnect</strong> and connect again.</li>
+        <li><strong>Is it the right QR?</strong> The stage scanner reads the graduate's <strong>Stage Pass</strong>, not a guest ticket.</li>
+        <li><strong>Refresh the display:</strong> press <strong>F5</strong> on the screen computer, then click <strong>Start display</strong> again. It reconnects on its own after short network drops.</li>
+        <li><strong>No sound?</strong> Sound only starts after <strong>Start display</strong> is clicked; check the laptop's volume and the HDMI audio output.</li>
+        <li><strong>No photo?</strong> Only approved slides are shown — check <strong>Slides</strong>.</li>
         </ol>
-        <p>Generate reader cards at least 24 hours before the ceremony to allow time for review and corrections.</p>
-        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no')">Not helpful</button></div>
+        <p>Still stuck during a ceremony? Call <a href="tel:+17038983835">(703) 898-3835</a> — application-down issues are answered within 15 minutes, 24/7.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','display-not-updating')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','display-not-updating')">Not helpful</button> <a class="kb-link" href="#a-display-not-updating" onclick="copyArticleLink(event,'display-not-updating')">Copy link</a></div>
       </div>
     </div>
   </div>
+  <div class="kb-articles" id="kb-admin">
+    <h3 class="kb-cat-heading">Admin &amp; Reports</h3>
+    <div class="kb-article" id="a-approvals">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I approve slides and name recordings?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li><strong>Slides:</strong> filter by status, then <strong>✓ Approve</strong> or <strong>✕ Reject</strong>. When rejecting, tick what needs fixing (photo, degree, honors…) and the graduate is emailed. <strong>✓ Bulk Approve Pending</strong> clears the queue in one step.</li>
+        <li><strong>Pronunciation:</strong> press <strong>▶ Play</strong>, then approve or reject. A rejected recording is removed and the graduate is asked to record again.</li>
+        </ul>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','approvals')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','approvals')">Not helpful</button> <a class="kb-link" href="#a-approvals" onclick="copyArticleLink(event,'approvals')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-notifications">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I email or text all graduates?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ol>
+        <li>Go to <strong>Notifications</strong> and choose <strong>✉ Email</strong> or <strong>💬 SMS</strong>.</li>
+        <li>Pick the ceremony and a template — <strong>Portal Link</strong>, <strong>Ticket Confirm</strong>, <strong>Reminder</strong> (and <strong>Pronunciation Reminder</strong> for SMS) — or write your own.</li>
+        <li>Personalise with <code>{first_name}</code>, <code>{event_name}</code>, <code>{event_date}</code>, <code>{venue}</code> and <code>{portal_url}</code>, then send.</li>
+        </ol>
+        <p>Messages go to eligible graduates of that ceremony; guests receive their tickets from the graduate. <strong>Recent Sends</strong> shows what went out and any failures.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','notifications')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','notifications')">Not helpful</button> <a class="kb-link" href="#a-notifications" onclick="copyArticleLink(event,'notifications')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-waitlist">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I handle requests for extra tickets?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Open <strong>Waitlist</strong>. For each request you can <strong>Grant</strong> (the graduate's allowance goes up and they add the guests themselves) or <strong>Deny</strong>.</p>
+        <p>More requests than seats? Click <strong>🎲 Run Lottery</strong> and enter how many extra tickets are available. GradFare picks winners at random and marks the rest as not selected. Let graduates know the outcome with a message from <strong>Notifications</strong>.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','waitlist')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','waitlist')">Not helpful</button> <a class="kb-link" href="#a-waitlist" onclick="copyArticleLink(event,'waitlist')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-exports">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I export students, tickets or attendance?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li><strong>Event overview:</strong> <strong>⬇ Export Students Excel</strong> and <strong>⬇ Export Tickets Excel</strong> (tickets include seat and section).</li>
+        <li><strong>Analytics:</strong> <strong>Attendance CSV</strong> and <strong>Students CSV</strong>, plus attendance and readiness figures.</li>
+        </ul>
+        <p>Files open in Excel, Google Sheets and LibreOffice.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','exports')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','exports')">Not helpful</button> <a class="kb-link" href="#a-exports" onclick="copyArticleLink(event,'exports')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-reader-cards">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How do I print reader cards for the announcer?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Open the ceremony and click <strong>🖨 Print All Reader Cards</strong> (or use the <strong>Reader Cards</strong> tab). You get a PDF with one <strong>4×6-inch card</strong> per graduate, sorted by last name.</p>
+        <p>Each card shows the name to announce, pronouns, a <strong>SAY:</strong> phonetic line, degree, honors, any accessibility note and the graduate's stage QR code. Print them a day ahead so corrections can be made.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','reader-cards')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','reader-cards')">Not helpful</button> <a class="kb-link" href="#a-reader-cards" onclick="copyArticleLink(event,'reader-cards')">Copy link</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="kb-articles" id="kb-security">
+    <h3 class="kb-cat-heading">Security &amp; Data</h3>
+    <div class="kb-article" id="a-data-location">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">Where is our data stored and who can see it?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li><strong>Location:</strong> GradFare runs on Amazon Web Services in the US East (N. Virginia) region. Data stays in the United States.</li>
+        <li><strong>Separation:</strong> each college's data is kept separate from every other college's, and that separation is checked on every request.</li>
+        <li><strong>In transit:</strong> all traffic uses HTTPS.</li>
+        <li><strong>Use:</strong> student data is used only to run your commencement. It is never sold or used for advertising.</li>
+        </ul>
+        <p>GradFare is built to support your FERPA obligations; we sign your institution's data-protection agreement on request.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','data-location')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','data-location')">Not helpful</button> <a class="kb-link" href="#a-data-location" onclick="copyArticleLink(event,'data-location')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-access-sessions">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">How are accounts and sessions protected?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <ul>
+        <li>Passwords are at least 8 characters; password-reset links expire after 1 hour.</li>
+        <li>Signing out ends the session on the server; resetting a password signs the account out everywhere.</li>
+        <li>Inactive sessions end after 30 minutes. Repeated wrong passwords pause sign-in for that account.</li>
+        <li>Staff only see the tools their role allows.</li>
+        </ul>
+        <p><strong>Campus single sign-on (SAML or CAS):</strong> admins can submit their identity-provider details under <strong>Settings → 🔐 Campus SSO</strong>. Our team then completes and tests the connection with your IT department.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','access-sessions')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','access-sessions')">Not helpful</button> <a class="kb-link" href="#a-access-sessions" onclick="copyArticleLink(event,'access-sessions')">Copy link</a></div>
+      </div>
+    </div>
+    <div class="kb-article" id="a-data-end">
+      <div class="kb-article-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleArticle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleArticle(this)}">
+        <span class="kb-article-title">What happens to our data at the end of a contract?</span>
+        <span class="kb-article-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="kb-article-body">
+        <p>Before the contract ends you can export your graduates, tickets and attendance at any time (see <em>How do I export students, tickets or attendance?</em>). On your written request we provide a full export and then delete your college's data within 30 days, and confirm the deletion in writing.</p>
+        <div class="kb-helpful">Was this helpful? <button class="kb-helpful-btn" onclick="markHelpful(this,'yes','data-end')">Helpful</button> <button class="kb-helpful-btn" onclick="markHelpful(this,'no','data-end')">Not helpful</button> <a class="kb-link" href="#a-data-end" onclick="copyArticleLink(event,'data-end')">Copy link</a></div>
+      </div>
+    </div>
+  </div>
+<!-- KB:END -->
 </div>
 
 <!-- ══ STATUS SECTION ══ -->
@@ -784,10 +1084,10 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
   </div>
 
   <div class="incident-box" style="margin-top:32px">
-    <div class="incident-header" style="display:flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Recent Incidents (Last 90 Days)</div>
+    <div class="incident-header" style="display:flex;align-items:center;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Incidents &amp; Planned Maintenance</div>
     <div class="no-incidents" id="incidentList">
       <div style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-      No incidents reported in the last 90 days.
+      No current incidents or planned maintenance.
     </div>
   </div>
 
@@ -812,46 +1112,333 @@ footer{background:var(--navy);padding:36px 40px;display:flex;align-items:center;
 
 <script>
 // ── SEARCH DATA ──
+/* KB-INDEX:START (generated by build_kb.py) */
 const articles = [
-  {title:'How do I set up my first ceremony event?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
-  {title:'How do I import students from PeopleSoft or a CSV file?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
-  {title:'How do students access their portal?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
-  {title:'What browsers and devices does GradFare support?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
-  {title:'How do I add additional staff accounts?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
-  {title:'Where is my data stored? Is it FERPA compliant?',cat:'Getting Started',tab:'kb',kbCat:'getting-started'},
-  {title:"A student says their portal link doesn't work",cat:'Student Portal',tab:'kb',kbCat:'student-portal'},
-  {title:'How does the RSVP toggle work?',cat:'Student Portal',tab:'kb',kbCat:'student-portal'},
-  {title:'How do students record their name pronunciation?',cat:'Student Portal',tab:'kb',kbCat:'student-portal'},
-  {title:'How do I set up QR check-in on ceremony day?',cat:'QR Check-in',tab:'kb',kbCat:'qr-checkin'},
-  {title:'A QR code scan shows "Invalid Ticket" — what does it mean?',cat:'QR Check-in',tab:'kb',kbCat:'qr-checkin'},
-  {title:'How do guests add their ticket to Apple Wallet or Google Wallet?',cat:'Tickets & Wallet',tab:'kb',kbCat:'tickets'},
-  {title:'How do I run a ticket lottery for extra seats?',cat:'Tickets & Wallet',tab:'kb',kbCat:'tickets'},
-  {title:'How do I set up the Live Stage Display on ceremony day?',cat:'Live Stage',tab:'kb',kbCat:'live-stage'},
-  {title:"The stage display isn't updating when I scan",cat:'Live Stage',tab:'kb',kbCat:'live-stage'},
-  {title:'How do I export the student/attendance list to Excel?',cat:'Admin',tab:'kb',kbCat:'admin'},
-  {title:'How do I print A5 reader cards for the announcer?',cat:'Admin',tab:'kb',kbCat:'admin'},
+{
+"slug": "set-up-ceremony",
+"title": "How do I set up my first ceremony?",
+"cat": "Getting Started",
+"kbCat": "getting-started",
+"kw": "event create new event tickets per student venue capacity date",
+"text": "Most colleges are ready in about 15 minutes. Sign in at app.gradfare.com with your admin account. Go to Events → + New Event . Enter the Event Name , Venue , Capacity , Tickets per Student (1–20 guest tickets per graduate) and the Date & Time , then click Create Event . Add your graduates — see How do I import my graduates? Send each graduate their portal link — see How do graduates get their portal link? Click the event in the Events list at any time to open its detail page: overview, students, tickets, check-in, reader cards and the Live Stage links. The Event ID badge at the top is the numb"
+},
+{
+"slug": "import-graduates",
+"title": "How do I import my graduates from a spreadsheet?",
+"cat": "Getting Started",
+"kbCat": "getting-started",
+"kw": "import csv excel xlsx roster students upload google sheets paste columns emplid",
+"text": "Go to Data Import . You can bring graduates in three ways: CSV / Excel — upload a .csv or .xlsx file. Smart Paste — copy rows straight from Excel or Google Sheets and paste them. Google Sheets — paste the link to a sheet shared as \"Anyone with the link can view\". Each row needs a first name, last name, email and student ID . GradFare recognises common column names automatically — for example EMPLID , Student ID , Banner ID , First Name , Email Address , or a single Full Name column. Choose the ceremony, then upload or paste your data. Check the preview. Rows with problems are listed with the r"
+},
+{
+"slug": "send-portal-links",
+"title": "How do graduates get their portal link?",
+"cat": "Getting Started",
+"kbCat": "getting-started",
+"kw": "portal link send invite email text sms resend copy",
+"text": "Every graduate has a personal portal link. Nothing is sent automatically when you import, so you control the timing. Everyone at once: go to Notifications , choose ✉ Email (or 💬 SMS ), pick the ceremony and the Portal Link template, review the message and click Send . One graduate: on the Students page, click ✉ Send next to their name to email the link, or 📋 Copy to paste it into your own email or chat. Text messages can only go to graduates with a mobile number on file (numbers come from your SIS sync)."
+},
+{
+"slug": "staff-accounts",
+"title": "How do I add staff accounts?",
+"cat": "Getting Started",
+"kbCat": "getting-started",
+"kw": "staff user add invite role admin permissions password team",
+"text": "Admins go to Staff → + Add User and enter the person's name, email and role: Admin — everything, including settings, approvals, notifications, imports and staff. Staff — day-to-day work: events, students, tickets, seating, program and ceremony-day check-in. GradFare emails the new user a temporary password. Ask them to sign in and choose their own password with Forgot password? on the sign-in page. 🔒 Reset Password on the Staff page sends a fresh temporary password at any time."
+},
+{
+"slug": "sign-in-help",
+"title": "I can't sign in or I forgot my password",
+"cat": "Getting Started",
+"kbCat": "getting-started",
+"kw": "login password reset forgot locked sign in session logout",
+"text": "On the sign-in page, click Forgot password? and enter your work email. Open the email from GradFare and follow the link within 1 hour . Choose a new password (at least 8 characters). For your security, this signs you out on every other device. After several wrong passwords, sign-in pauses for a few minutes — wait, then try again. GradFare also signs you out after 30 minutes without activity; just sign back in. No reset email? Check spam, confirm you used the address your admin registered, or ask an admin to use 🔒 Reset Password on the Staff page."
+},
+{
+"slug": "browsers-devices",
+"title": "Which browsers and devices are supported?",
+"cat": "Getting Started",
+"kbCat": "getting-started",
+"kw": "browser chrome safari edge firefox iphone android ipad device requirements",
+"text": "Admin dashboard: current Chrome, Edge, Safari or Firefox on a laptop or desktop. Student portal and guest tickets: any modern phone browser — Safari on iPhone, Chrome on Android. Nothing to install. Check-in and stage scanning: any phone, tablet or laptop with a camera. External USB cameras work and can be chosen from the camera menu. Venue Display: Chrome on a laptop or mini-PC connected to the venue screen by HDMI. Wallet passes: Apple Wallet on iPhone; Google Wallet on Android. Internet Explorer is not supported."
+},
+{
+"slug": "sis-how",
+"title": "How does the PeopleSoft integration work?",
+"cat": "PeopleSoft & SIS",
+"kbCat": "sis",
+"kw": "peoplesoft sis banner integration sync api webhook eligibility degree checkout",
+"text": "Your SIS sends graduate records to GradFare over a secure HTTPS API — GradFare never needs access to your PeopleSoft system. Graduate roster: new graduates are created and existing ones updated (name, email, phone, degree, department, honors, ticket allowance). Eligibility: degree-checkout status (for example PeopleSoft DEGR_CHKOUT_STAT values AW , EG , AG , AP , PN ) marks who is eligible. Ineligible graduates are skipped by bulk notifications. CSV drop: if a scheduled file export is easier than an API call, the SIS can upload a CSV instead. PeopleSoft and Banner field names (such as EMPLID ,"
+},
+{
+"slug": "sis-key",
+"title": "How do I create or rotate the SIS API key?",
+"cat": "PeopleSoft & SIS",
+"kbCat": "sis",
+"kw": "api key sis generate rotate x-api-key security credentials",
+"text": "As an admin, go to Settings → 🔗 SIS Integration . Click Generate API Key (or Rotate API Key if one exists). Copy the key right away — it starts with gf_live_ and is shown only once. Give it to your SIS team through a secure channel. Rotating immediately disables the old key. The page shows the key's first characters, the last sync time and how many graduates were synced, so you can confirm the connection is working. Each sync names the ceremony by its Event ID , shown at the top of the event's page."
+},
+{
+"slug": "portal-overview",
+"title": "What can graduates do in their portal?",
+"cat": "Student Portal",
+"kbCat": "student-portal",
+"kw": "portal features rsvp guests name slide stage pass regalia waitlist",
+"text": "The portal opens from the graduate's personal link — no account, password or app. It shows the ceremony date, venue and a countdown, plus 📅 Add to Calendar . My Info: RSVP ( ✓ Yes, attending / ✕ Cannot attend ), accessibility needs and the photo/video release. 🎟 Guests: add guests and share their tickets. 🎙 Name: record how to say their name. 🖼 Slide: photo, degree, honors and a personal quote for the venue screen. 🎫 Stage Pass: the QR code scanned as they cross the stage. 🎓 Regalia: cap, gown, stole and other items, with pickup or shipping. 📋 Waitlist: ask for extra guest tickets."
+},
+{
+"slug": "portal-link-problem",
+"title": "A graduate says their portal link doesn't work",
+"cat": "Student Portal",
+"kbCat": "student-portal",
+"kw": "portal link broken not working expired invalid resend",
+"text": "Make sure they're opening the most recent link and the whole address was copied (links break when an email wraps them). Find them on the Students page and click ✉ Send to email a fresh copy, or 📋 Copy and send it yourself. If it still fails, have them try another browser or turn off private/incognito mode. Portal links don't expire. If the graduate can't be found on the Students page, they may not have been imported yet or may be attached to a different ceremony. Still stuck? Submit a ticket with their student ID."
+},
+{
+"slug": "add-guests",
+"title": "How do graduates add guests and send them tickets?",
+"cat": "Student Portal",
+"kbCat": "student-portal",
+"kw": "guest add ticket share invite family send email text cancel allowance",
+"text": "In the portal, open 🎟 Guests . It shows how many guest tickets remain. Type the guest's name and click Add Guest . Each guest gets their own ticket and QR code. Click Share Ticket to copy the link, send it by email, or send it by text from the graduate's phone. A guest who can't come can be removed with Cancel (not after they've checked in); the ticket goes back to the graduate's allowance. If your ceremony uses guest seating, the seat number appears next to each guest as soon as it's assigned."
+},
+{
+"slug": "rsvp-ada",
+"title": "How do RSVP and accessibility requests work?",
+"cat": "Student Portal",
+"kbCat": "student-portal",
+"kw": "rsvp attending cannot attend ada accessibility wheelchair accommodation",
+"text": "Graduates answer ✓ Yes, attending or ✕ Cannot attend in the My Info card and can change their answer until the ceremony. The ADA / Accessibility Needs box lets them describe what they or their guests need. Guests with an accessibility need are seated in your accessible guest sections first, and requests appear on the graduate's reader card for your stage team."
+},
+{
+"slug": "name-recording",
+"title": "How do graduates record their name pronunciation?",
+"cat": "Student Portal",
+"kbCat": "student-portal",
+"kw": "pronunciation name record audio microphone phonetic announcer",
+"text": "In the portal, open 🎙 Name . Allow microphone access, record their name clearly, listen back, then click Submit Recording . The status shows pending until an admin reviews it under Pronunciation . If a recording is rejected, the graduate gets an email and can record again. On ceremony day the recording plays on the Venue Display when their stage pass is scanned. No microphone? Any phone works — the portal link opens on the graduate's phone."
+},
+{
+"slug": "slide-regalia",
+"title": "How do the slide, regalia and waitlist tabs work?",
+"cat": "Student Portal",
+"kbCat": "student-portal",
+"kw": "slide photo degree honors quote regalia cap gown size waitlist extra tickets request",
+"text": "🖼 Slide: upload a photo (JPG or PNG under 4 MB) and enter degree/program (required), department, honors and an optional quote, then Submit Slide . Admins approve it before it can appear on the Venue Display. 🎓 Regalia: choose items and sizes, then pickup on campus or shipping. Your regalia team tracks each order from pending to picked up or shipped. 📋 Waitlist: request 1–10 extra guest tickets with an optional reason. If the college grants the request, the extra tickets appear in the 🎟 Guests tab ready to add."
+},
+{
+"slug": "guest-ticket-page",
+"title": "What does a guest receive?",
+"cat": "Guest Tickets & Wallet",
+"kbCat": "tickets",
+"kw": "guest ticket page link qr code seat email",
+"text": "Each guest gets a personal ticket page (the link the graduate shares). It shows the ceremony, date and time, venue, the graduate they're with, their seat if assigned, and the QR code staff scan at the door. The page is branded with your college's logo, campus photo and colors. From that page a guest can add the ticket to Apple Wallet or Google Wallet, download a PDF, add the ceremony to their calendar, or forward the ticket to someone else in their party."
+},
+{
+"slug": "wallet",
+"title": "How do guests add their ticket to Apple Wallet or Google Wallet?",
+"cat": "Guest Tickets & Wallet",
+"kbCat": "tickets",
+"kw": "apple wallet google wallet pass iphone android pkpass save",
+"text": "iPhone: open the ticket link in Safari and tap Add to Apple Wallet , then Add . Android: tap Save to Google Wallet , then Add . The guest may be asked to sign in to Google. Anything else: tap Download PDF Ticket and print it or keep it on the phone. The pass shows your college's logo and colors, the date and time, the guest's name, the graduate, the seat and section, and the QR code."
+},
+{
+"slug": "wallet-update",
+"title": "A guest's seat or details changed — does their wallet pass update?",
+"cat": "Guest Tickets & Wallet",
+"kbCat": "tickets",
+"kw": "wallet pass update change seat outdated old re-add",
+"text": "The ticket page and the QR code always show the latest details, and the QR code on an older pass keeps working — nobody is turned away because of an old pass. To see a new seat or time on the pass itself: Apple Wallet: remove the old pass, open the ticket link again and tap Add to Apple Wallet . Google Wallet: open the ticket link again and tap Save to Google Wallet — the saved pass refreshes."
+},
+{
+"slug": "calendar-pdf",
+"title": "How do guests add the ceremony to their calendar or print a ticket?",
+"cat": "Guest Tickets & Wallet",
+"kbCat": "tickets",
+"kw": "calendar ics outlook google calendar apple calendar pdf print",
+"text": "On the ticket page, tap 📅 Add to Calendar and choose Google Calendar, Apple Calendar (.ics) or Outlook. ⬇ Download PDF Ticket produces a printable ticket with the QR code, seat and ceremony details."
+},
+{
+"slug": "forward-ticket",
+"title": "Can a guest forward their ticket to someone else?",
+"cat": "Guest Tickets & Wallet",
+"kbCat": "tickets",
+"kw": "forward share ticket email limit transfer",
+"text": "Yes — the ticket page has ✉ Send by Email and 💬 Send by Text . Each ticket admits one person, so forwarding is meant for handing a ticket to the right family member. To prevent abuse, a ticket can only be emailed a few times per day; the graduate can always re-share from their portal."
+},
+{
+"slug": "guest-seating",
+"title": "How do I give every guest an assigned seat?",
+"cat": "Seating",
+"kbCat": "seating",
+"kw": "guest seating seat number section assign families together rows prefix",
+"text": "Go to Seating and scroll to 🎟 Guest seating . Click + Guest section . Enter the section name, seat letter(s) (for example A gives seats A1, A2, …), the number of seats and, if the section has rows, Seats per row . Add as many sections as your venue needs. Click Seat new guests . Each graduate's guests are seated side by side (for example A52, A53, A54) and never split across a row. Guests added later are seated next to their party automatically, and cancelled tickets free their seats. The seat appears on the guest's ticket page, wallet pass, PDF and at check-in."
+},
+{
+"slug": "accessible-seating",
+"title": "How does accessible seating work?",
+"cat": "Seating",
+"kbCat": "seating",
+"kw": "ada accessible wheelchair seating section accommodation",
+"text": "When adding a guest section, tick Accessible seating . Parties with an accessibility request are placed in accessible sections first, together. If the accessible sections are full, the party is still seated together elsewhere — add accessible seats and click Re-seat everyone to move them."
+},
+{
+"slug": "seat-map",
+"title": "How do I find a guest's seat or change the plan?",
+"cat": "Seating",
+"kbCat": "seating",
+"kw": "seat map search find reseat re-seat everyone change section rename",
+"text": "Find someone: type a guest's name, a graduate's name or a seat (like A52 ) in the search box above the seat map. Click any seat to highlight the whole party. Change the plan: renaming a section or changing its seat letter updates every ticket in it. Deleting a section frees its seats so you can seat those guests again. Start over: Re-seat everyone clears guest seats and assigns them again, grouped by graduate. Do this before tickets go out, not on ceremony day. Graduate seating (where graduates sit) is managed separately in the same page with + Add Section and + Assign Seat ."
+},
+{
+"slug": "checkin-setup",
+"title": "How do I set up guest check-in at the doors?",
+"cat": "Ceremony-Day Check-in",
+"kbCat": "checkin",
+"kw": "check-in checkin scan qr door entrance staff phone tablet camera",
+"text": "No special hardware is needed — any phone, tablet or laptop with a camera. Each door volunteer signs in at app.gradfare.com with a staff account. Open Check-in and tap Scan QR Code . Allow camera access. Point the camera at the guest's QR code on their phone, wallet pass or printout. A successful scan shows the guest, the graduate and their seat so volunteers can direct them. If a code won't scan, type or paste the ticket code under or enter code manually . Using an external USB camera? Pick it from the 📷 Camera menu; GradFare remembers the choice on that device."
+},
+{
+"slug": "offline",
+"title": "Can check-in work if the venue Wi-Fi drops?",
+"cat": "Ceremony-Day Check-in",
+"kbCat": "checkin",
+"kw": "offline wifi internet no connection sync download tickets",
+"text": "Yes. Before doors open, in Check-in → Offline Mode , choose the ceremony and click Download Tickets for Offline on each device. If the connection drops, the status bar switches to Offline mode and scans are checked against the downloaded list and queued. When the connection returns they sync automatically (or tap Sync now ). While offline, a device only knows about tickets scanned on that device — keep each entrance on its own device and reconnect as soon as possible."
+},
+{
+"slug": "scan-results",
+"title": "What do the check-in results mean?",
+"cat": "Ceremony-Day Check-in",
+"kbCat": "checkin",
+"kw": "already checked in ticket not found invalid cancelled duplicate scan error",
+"text": "Check-in successful — welcome the guest and direct them to their seat. Already checked in — this ticket was used earlier. Each ticket admits one person. Ask for the guest's name and check with the graduate if there's a mix-up. Ticket not found / cancelled — the code isn't a valid ticket for your college, or the graduate cancelled it. The graduate can issue a new ticket from their portal in under a minute if they still have tickets available."
+},
+{
+"slug": "live-stage-setup",
+"title": "How do I set up the Live Stage Display?",
+"cat": "Live Stage Display",
+"kbCat": "live-stage",
+"kw": "live stage display venue screen projector hdmi scanner name announce setup",
+"text": "The Live Stage puts each graduate's name, photo and recorded pronunciation on the venue screen the moment their stage pass is scanned. Open the ceremony in Events — the LIVE STAGE row has the links you need. Venue Display (screen computer): connect a laptop to the projector or screen by HDMI, open 🖥 Venue Display in Chrome and click Start display — this goes full screen and turns on sound. Stage Scanner (at the stage steps): on a phone, tablet or laptop signed in to GradFare, open 📷 Stage Scanner and tap Connect & Start Scanning . Scan each graduate's Stage Pass QR (in their portal, or the QR "
+},
+{
+"slug": "display-look",
+"title": "How do I brand the Venue Display?",
+"cat": "Live Stage Display",
+"kbCat": "live-stage",
+"kw": "venue display branding logo background colors font customize timing",
+"text": "Go to Settings → 🖥 Venue Display for your college's default look, or use 🎨 Customize display on a ceremony to change just that ceremony. Look: campus background photo, logo, background, accent and text colors, font and a waiting-screen message. Timing: how long each name stays up, or keep each name until the next scan. Names are never cut off mid-pronunciation unless you choose otherwise. On screen: choose whether to show the photo, phonetic spelling, degree, honors and quote. Changes appear on connected screens immediately. Your logo, photo and colors are also used on guest ticket pages and w"
+},
+{
+"slug": "display-not-updating",
+"title": "The screen isn't updating when we scan — what do I check?",
+"cat": "Live Stage Display",
+"kbCat": "live-stage",
+"kw": "stage display not updating frozen no sound audio troubleshooting",
+"text": "Is the scanner connected? The Stage Scanner should show the ceremony and a connected status. If not, tap ✕ Disconnect and connect again. Is it the right QR? The stage scanner reads the graduate's Stage Pass , not a guest ticket. Refresh the display: press F5 on the screen computer, then click Start display again. It reconnects on its own after short network drops. No sound? Sound only starts after Start display is clicked; check the laptop's volume and the HDMI audio output. No photo? Only approved slides are shown — check Slides . Still stuck during a ceremony? Call (703) 898-3835 — applicati"
+},
+{
+"slug": "approvals",
+"title": "How do I approve slides and name recordings?",
+"cat": "Admin & Reports",
+"kbCat": "admin",
+"kw": "approve reject slides pronunciation review bulk",
+"text": "Slides: filter by status, then ✓ Approve or ✕ Reject . When rejecting, tick what needs fixing (photo, degree, honors…) and the graduate is emailed. ✓ Bulk Approve Pending clears the queue in one step. Pronunciation: press ▶ Play , then approve or reject. A rejected recording is removed and the graduate is asked to record again."
+},
+{
+"slug": "notifications",
+"title": "How do I email or text all graduates?",
+"cat": "Admin & Reports",
+"kbCat": "admin",
+"kw": "notifications email sms text bulk message template reminder",
+"text": "Go to Notifications and choose ✉ Email or 💬 SMS . Pick the ceremony and a template — Portal Link , Ticket Confirm , Reminder (and Pronunciation Reminder for SMS) — or write your own. Personalise with {first_name} , {event_name} , {event_date} , {venue} and {portal_url} , then send. Messages go to eligible graduates of that ceremony; guests receive their tickets from the graduate. Recent Sends shows what went out and any failures."
+},
+{
+"slug": "waitlist",
+"title": "How do I handle requests for extra tickets?",
+"cat": "Admin & Reports",
+"kbCat": "admin",
+"kw": "waitlist lottery extra tickets grant deny request",
+"text": "Open Waitlist . For each request you can Grant (the graduate's allowance goes up and they add the guests themselves) or Deny . More requests than seats? Click 🎲 Run Lottery and enter how many extra tickets are available. GradFare picks winners at random and marks the rest as not selected. Let graduates know the outcome with a message from Notifications ."
+},
+{
+"slug": "exports",
+"title": "How do I export students, tickets or attendance?",
+"cat": "Admin & Reports",
+"kbCat": "admin",
+"kw": "export excel csv report attendance tickets students download",
+"text": "Event overview: ⬇ Export Students Excel and ⬇ Export Tickets Excel (tickets include seat and section). Analytics: Attendance CSV and Students CSV , plus attendance and readiness figures. Files open in Excel, Google Sheets and LibreOffice."
+},
+{
+"slug": "reader-cards",
+"title": "How do I print reader cards for the announcer?",
+"cat": "Admin & Reports",
+"kbCat": "admin",
+"kw": "reader cards announcer print pdf index card pronunciation",
+"text": "Open the ceremony and click 🖨 Print All Reader Cards (or use the Reader Cards tab). You get a PDF with one 4×6-inch card per graduate, sorted by last name. Each card shows the name to announce, pronouns, a SAY: phonetic line, degree, honors, any accessibility note and the graduate's stage QR code. Print them a day ahead so corrections can be made."
+},
+{
+"slug": "data-location",
+"title": "Where is our data stored and who can see it?",
+"cat": "Security & Data",
+"kbCat": "security",
+"kw": "data storage aws location ferpa privacy isolation tenant security",
+"text": "Location: GradFare runs on Amazon Web Services in the US East (N. Virginia) region. Data stays in the United States. Separation: each college's data is kept separate from every other college's, and that separation is checked on every request. In transit: all traffic uses HTTPS. Use: student data is used only to run your commencement. It is never sold or used for advertising. GradFare is built to support your FERPA obligations; we sign your institution's data-protection agreement on request."
+},
+{
+"slug": "access-sessions",
+"title": "How are accounts and sessions protected?",
+"cat": "Security & Data",
+"kbCat": "security",
+"kw": "session timeout password policy login security sso saml cas",
+"text": "Passwords are at least 8 characters; password-reset links expire after 1 hour. Signing out ends the session on the server; resetting a password signs the account out everywhere. Inactive sessions end after 30 minutes. Repeated wrong passwords pause sign-in for that account. Staff only see the tools their role allows. Campus single sign-on (SAML or CAS): admins can submit their identity-provider details under Settings → 🔐 Campus SSO . Our team then completes and tests the connection with your IT department."
+},
+{
+"slug": "data-end",
+"title": "What happens to our data at the end of a contract?",
+"cat": "Security & Data",
+"kbCat": "security",
+"kw": "contract end data deletion export retention offboarding",
+"text": "Before the contract ends you can export your graduates, tickets and attendance at any time (see How do I export students, tickets or attendance? ). On your written request we provide a full export and then delete your college's data within 30 days, and confirm the deletion in writing."
+}
 ];
+/* KB-INDEX:END */
 
 const searchInput = document.getElementById('searchInput');
 const searchResults = document.getElementById('searchResults');
 const searchClear = document.getElementById('searchClear');
 
+const escHtml = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function scoreArticle(a, words){
+  const t=a.title.toLowerCase(), k=(a.kw+' '+a.cat).toLowerCase(), x=a.text.toLowerCase();
+  let score=0;
+  for(const w of words){
+    if(t.includes(w)) score+=5; else if(k.includes(w)) score+=3; else if(x.includes(w)) score+=1; else return 0;
+  }
+  return score;
+}
 searchInput.addEventListener('input', function(){
   const q = this.value.trim().toLowerCase();
   searchClear.style.display = q ? 'block' : 'none';
   if(q.length < 2){ searchResults.style.display='none'; return; }
-  const matches = articles.filter(a => a.title.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q));
+  const words = q.split(/\s+/).filter(w => w.length > 1);
+  const matches = articles.map(a => [scoreArticle(a, words), a]).filter(m => m[0] > 0).sort((x,y) => y[0]-x[0]).map(m => m[1]);
   if(!matches.length){
-    searchResults.innerHTML = '<div class="search-no-results">No results found. Try different keywords or <a href="#" onclick="showTab(\'ticket\')" style="color:var(--warm);font-weight:600">submit a ticket</a>.</div>';
+    searchResults.innerHTML = '<div class="search-no-results">No articles match. Try other words or <a href="#" onclick="showTab(\'ticket\');return false" style="color:var(--warm);font-weight:600">submit a ticket</a>.</div>';
   } else {
-    searchResults.innerHTML = matches.slice(0,6).map(a =>
-      `<div class="search-result-item" onclick="goToArticle('${a.kbCat}','${a.tab}')">
+    searchResults.innerHTML = matches.slice(0,7).map(a =>
+      `<div class="search-result-item" onclick="openArticle('${a.slug}')">
         <div style="color:var(--muted);flex-shrink:0;display:flex"><svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/><line x1='16' y1='13' x2='8' y2='13'/></svg></div>
-        <div><div class="search-result-text">${a.title}</div><div class="search-result-cat">${a.cat}</div></div>
+        <div><div class="search-result-text">${escHtml(a.title)}</div><div class="search-result-cat">${escHtml(a.cat)}</div></div>
       </div>`
     ).join('');
   }
   searchResults.style.display = 'block';
+});
+searchInput.addEventListener('keydown', function(e){
+  if(e.key==='Enter'){ const first=searchResults.querySelector('.search-result-item'); if(first) first.click(); }
+  if(e.key==='Escape'){ clearSearch(); }
 });
 
 document.addEventListener('click', function(e){
@@ -866,21 +1453,37 @@ function clearSearch(){
 
 function goToArticle(kbCat, tab){
   showTab(tab);
-  if(tab==='kb') showKbCat(kbCat, document.querySelector(`.kb-cat[onclick*="${kbCat}"]`));
-  searchResults.style.display='none';
-  searchInput.value='';
-  searchClear.style.display='none';
+  if(tab==='kb') showKbCat(kbCat, document.querySelector(`.kb-cat[data-cat="${kbCat}"]`));
+  clearSearch();
+}
+
+function openArticle(slug, smooth=true){
+  const a = articles.find(x => x.slug===slug); if(!a) return;
+  showTab('kb', false);
+  showKbCat(a.kbCat, document.querySelector(`.kb-cat[data-cat="${a.kbCat}"]`));
+  const el = document.getElementById('a-'+slug);
+  if(el){ el.classList.add('open'); el.querySelector('.kb-article-header').setAttribute('aria-expanded','true');
+    el.scrollIntoView({behavior: smooth?'smooth':'auto', block:'start'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600); }
+  try{ history.replaceState(null,'','#a-'+slug); }catch(e){}
+  clearSearch();
+}
+
+function copyArticleLink(ev, slug){
+  ev.preventDefault();
+  const url = location.origin + location.pathname + '#a-' + slug;
+  const done = () => { ev.target.textContent = 'Link copied'; setTimeout(()=>ev.target.textContent='Copy link',1800); };
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
 }
 
 // ── TABS ──
-function showTab(tab){
+function showTab(tab, scroll=true){
   ['ticket','kb','status'].forEach(t => {
     document.getElementById(`section-${t}`).classList.remove('active');
     document.getElementById(`tab-${t}`).classList.remove('active');
   });
   document.getElementById(`section-${tab}`).classList.add('active');
   document.getElementById(`tab-${tab}`).classList.add('active');
-  document.getElementById(`section-${tab}`).scrollIntoView({behavior:'smooth',block:'start'});
+  if(scroll) document.getElementById(`section-${tab}`).scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 // ── KB CATEGORIES ──
@@ -895,10 +1498,11 @@ function showKbCat(cat, el){
 // ── KB ARTICLES ──
 function toggleArticle(header){
   const article = header.parentElement;
-  article.classList.toggle('open');
+  const open = article.classList.toggle('open');
+  header.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
-function markHelpful(btn, val){
+function markHelpful(btn, val, slug){
   const row = btn.parentElement;
   row.innerHTML = val==='yes' ? 'Marked as helpful — thank you.' : 'Thank you — we will improve this article.';
 }
@@ -908,6 +1512,7 @@ document.querySelectorAll('.priority-opt').forEach(opt => {
   opt.addEventListener('click', function(){
     document.querySelectorAll('.priority-opt').forEach(o => o.classList.remove('selected'));
     this.classList.add('selected');
+    const r = this.querySelector('input'); if(r) r.checked = true;
   });
 });
 
@@ -957,6 +1562,7 @@ ${desc}
 Submitted via support.gradfare.com
   `.trim();
 
+  let sent = false;
   try {
     const formData = new FormData();
     formData.append('_subject', `[${priority.toUpperCase()}] ${ticketNum} — ${subject}`);
@@ -970,12 +1576,24 @@ Submitted via support.gradfare.com
     formData.append('Subject', subject);
     formData.append('Description', desc);
 
-    await fetch('https://formsubmit.co/support@gradfare.com', {
+    const r = await fetch('https://formsubmit.co/ajax/support@gradfare.com', {
       method: 'POST',
       body: formData,
       headers: {'Accept':'application/json'}
     });
+    const d = await r.json().catch(() => ({}));
+    sent = r.ok && String(d.success) !== 'false';
   } catch(e){}
+
+  if(!sent){
+    btn.disabled = false;
+    btn.textContent = 'Submit Support Ticket →';
+    const mail = `mailto:support@gradfare.com?subject=${encodeURIComponent(`[${priority.toUpperCase()}] ${ticketNum} — ${subject}`)}&body=${encodeURIComponent(body)}`;
+    document.getElementById('ticketError').innerHTML = `We couldn't send your ticket just now. <a href="${mail}">Email it to support@gradfare.com</a> instead${priority==='critical' ? ', or call <a href="tel:+17038983835">(703) 898-3835</a> for an application-down emergency' : ''}.`;
+    document.getElementById('ticketError').style.display = 'block';
+    return;
+  }
+  document.getElementById('ticketError').style.display = 'none';
 
   document.getElementById('ticketForm').style.display = 'none';
   document.getElementById('ticketSuccess').style.display = 'block';
@@ -991,61 +1609,94 @@ function resetForm(){
     document.getElementById(id).value='';
   });
   document.getElementById('tf-cat').value='';
+  document.querySelectorAll('.priority-opt').forEach(o => o.classList.toggle('selected', o.id==='p-medium'));
+  document.querySelector('input[name="priority"][value="medium"]').checked = true;
 }
 
 // ── STATUS PAGE ──
+// The app is checked live from your browser every minute. Known incidents or planned
+// maintenance are published by adding an entry to NOTICES (newest first), e.g.
+//   {date:'2026-10-05', title:'Planned maintenance 1–2 AM ET', body:'Brief interruption expected.', affects:['app'], level:'degraded'}
+const NOTICES = [];
 const services = [
-  {name:'GradFare App',desc:'Student portal & admin dashboard',status:'ok',uptime:99.98},
-  {name:'API Services',desc:'Core platform backend & data processing',status:'ok',uptime:99.97},
-  {name:'QR Check-in',desc:'Online & offline ticket scanning',status:'ok',uptime:100},
-  {name:'Live Stage Display',desc:'Stage QR sync & name pronunciation',status:'ok',uptime:99.95},
-  {name:'Email Notifications',desc:'Automated emails via Resend',status:'ok',uptime:99.91},
-  {name:'SMS Notifications',desc:'Text messages via Twilio',status:'ok',uptime:99.89},
-  {name:'Wallet Passes',desc:'Apple Wallet & Google Wallet generation',status:'ok',uptime:99.96},
-  {name:'File Storage',desc:'Student photos, audio recordings, PDFs',status:'ok',uptime:100},
-  {name:'AWS Infrastructure',desc:'Hosting, database, load balancer',status:'ok',uptime:99.99},
+  {id:'app',   name:'GradFare App & API', desc:'Admin dashboard, sign-in and data', live:true},
+  {id:'portal',name:'Student Portal & Guest Tickets', desc:'Portal links, guest ticket pages, PDF tickets', dependsOn:'app'},
+  {id:'checkin',name:'Check-in & Live Stage', desc:'Door scanning, stage scanner, Venue Display', dependsOn:'app'},
+  {id:'wallet',name:'Wallet Passes', desc:'Apple Wallet and Google Wallet', dependsOn:'app'},
+  {id:'email', name:'Email & Text Messages', desc:'Portal links, tickets and reminders'},
 ];
+let lastCheck = {ok:null, ms:null, at:null};
+
+async function pingApp(){
+  const t0 = performance.now();
+  try{
+    const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 8000);
+    await fetch('https://app.gradfare.com/health?ts='+Date.now(), {mode:'no-cors', cache:'no-store', signal:ctl.signal});
+    clearTimeout(to);
+    return {ok:true, ms:Math.round(performance.now()-t0)};
+  }catch(e){ return {ok:false, ms:null}; }
+}
+
+async function checkStatus(){
+  const r = await pingApp();
+  if(!r.ok){ const r2 = await pingApp(); if(r2.ok) Object.assign(r, r2); }   // retry once before reporting a problem
+  lastCheck = {...r, at:new Date()};
+  renderStatus();
+}
+
+function serviceState(s){
+  const notice = NOTICES.find(n => (n.affects||[]).includes(s.id) && !n.resolved);
+  if(notice) return notice.level || 'degraded';
+  const base = s.live ? s : services.find(x => x.id===s.dependsOn);
+  if(base && base.live && lastCheck.ok===false) return 'outage';
+  if(lastCheck.ok===null && (s.live || s.dependsOn)) return 'checking';
+  return 'ok';
+}
 
 function renderStatus(){
   const grid = document.getElementById('servicesGrid');
-  grid.innerHTML = services.map(s => `
+  const label = {ok:'Operational', degraded:'Degraded', outage:'Unreachable', checking:'Checking…'};
+  const cls = {ok:'badge-ok', degraded:'badge-degraded', outage:'badge-outage', checking:'badge-degraded'};
+  const states = services.map(s => [s, serviceState(s)]);
+  grid.innerHTML = states.map(([s, st]) => `
     <div class="service-row">
       <div>
         <div class="service-name">${s.name}</div>
         <div class="service-desc">${s.desc}</div>
       </div>
-      <div class="uptime-bar"><div class="uptime-fill" style="width:${s.uptime}%"></div></div>
-      <div class="uptime-label" style="color:${s.uptime>=99.9?'var(--green)':'var(--amber)'}">${s.uptime}%</div>
-      <div class="service-badge ${s.status==='ok'?'badge-ok':s.status==='degraded'?'badge-degraded':'badge-outage'}">
-        ${s.status==='ok'?'Operational':s.status==='degraded'?'Degraded':'Outage'}
-      </div>
-    </div>
-  `).join('');
+      <div class="service-meta">${s.live && lastCheck.ok ? `Responding · ${lastCheck.ms} ms` : (s.live ? '' : (s.dependsOn ? 'Runs on the GradFare App' : 'Monitored by our team'))}</div>
+      <div class="service-badge ${cls[st]}">${label[st]}</div>
+    </div>`).join('');
 
-  // Update status bar
-  const allOk = services.every(s=>s.status==='ok');
-  const anyOutage = services.some(s=>s.status==='outage');
+  const worst = states.some(x => x[1]==='outage') ? 'outage' : states.some(x => x[1]==='degraded') ? 'degraded' : states.some(x => x[1]==='checking') ? 'checking' : 'ok';
   const statusBar = document.getElementById('statusBar');
   const statusBarText = document.getElementById('statusBarText');
-  const now = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  const now = lastCheck.at ? lastCheck.at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) : '';
+  const title = {ok:'All Systems Operational', degraded:'Some Services Degraded', outage:'GradFare Is Not Responding', checking:'Checking GradFare…'}[worst];
+  const sub = {ok:'All GradFare services are running normally.', degraded:'We are aware of an issue and working on it. Details below.',
+               outage:"We couldn't reach app.gradfare.com from your browser. If this continues, call (703) 898-3835.", checking:'Contacting app.gradfare.com…'}[worst];
+  statusBar.className = 'status-bar' + (worst==='outage' ? ' outage' : worst==='degraded' ? ' degraded' : '');
+  statusBarText.textContent = worst==='checking' ? 'Checking system status…' : `${title} — Last checked ${now}`;
+  document.getElementById('statusTitle').textContent = title;
+  document.getElementById('statusSubtitle').textContent = sub;
+  document.getElementById('statusTime').textContent = now ? `Last checked: ${now}` : '';
 
-  if(allOk){
-    statusBar.className='status-bar';
-    statusBarText.textContent=`All Systems Operational — Last checked ${now}`;
-    document.getElementById('statusTitle').textContent='All Systems Operational';
-    document.getElementById('statusSubtitle').textContent='All GradFare services are running normally.';
-  } else if(anyOutage){
-    statusBar.className='status-bar outage';
-    statusBarText.textContent=`Service Disruption Detected — Last checked ${now}`;
-  } else {
-    statusBar.className='status-bar degraded';
-    statusBarText.textContent=`Some Services Degraded — Last checked ${now}`;
+  const list = document.getElementById('incidentList');
+  if(NOTICES.length){
+    list.className = '';
+    list.innerHTML = NOTICES.map(n => `<div class="incident-item"><strong style="color:var(--dark)">${escHtml(n.title)}</strong>${n.resolved?' <span class="service-badge badge-ok" style="margin-left:6px">Resolved</span>':''}<div>${escHtml(n.body||'')}</div><div class="incident-date">${escHtml(n.date||'')}</div></div>`).join('');
   }
-  document.getElementById('statusTime').textContent=`Last checked: ${now}`;
 }
 
-renderStatus();
-setInterval(renderStatus, 60000);
+checkStatus();
+setInterval(checkStatus, 60000);
+
+// Deep links: support.gradfare.com/#a-<article> opens that article; #kb, #status, #ticket open a tab
+(function(){
+  const h = decodeURIComponent(location.hash || '');
+  if(h.startsWith('#a-')) setTimeout(()=>openArticle(h.slice(3), false), 50);
+  else if(['#kb','#status','#ticket'].includes(h)) showTab(h.slice(1));
+})();
 
 // ── NAV SCROLL ──
 window.addEventListener('scroll',()=>{
